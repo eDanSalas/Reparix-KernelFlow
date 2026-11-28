@@ -23,16 +23,20 @@ async function selectAccount(page, accountId) {
 }
 
 test('HU05-E2E Angular guarda el cambio, PostgreSQL lo audita y la API aplica el nuevo rol', { timeout: 60000 }, async t => {
-  const admin = { id: randomUUID(), name: 'Administración Demo', role: 'administrador' };
+  const admin = { id: randomUUID(), name: 'Sofía Administración Demo', role: 'administrador' };
+  const receptionist = { id: randomUUID(), name: 'Pablo Recepción Demo', role: 'recepcion' };
   const port = Number(process.env.REPARIX_BROWSER_PORT || 3001);
-  const fixture = await startBudgetFixture({ port, extraUsers: { administrador: admin } });
-  t.after(() => fixture.close());
-  const browser = await chromium.launch({ channel: process.env.REPARIX_BROWSER_CHANNEL || 'msedge' });
-  t.after(() => browser.close());
+  const fixture = await startBudgetFixture({ port, extraUsers: { administrador: admin, recepcion: receptionist } });
+  let browser;
+  t.after(async () => {
+    try { await browser?.close(); }
+    finally { await fixture.close(); }
+  });
+  browser = await chromium.launch({ channel: process.env.REPARIX_BROWSER_CHANNEL || 'msedge' });
   await mkdir(results, { recursive: true });
 
   const { owner, users } = fixture;
-  const { order } = await fixture.prepareOrder('HU05-E2E', { moveToPending: false });
+  const { order } = await fixture.prepareOrder('REP-05-ROLES', { moveToPending: false });
   const target = users.recepcion;
   const route = `/api/internal-users/${target.id}/role-changes`;
   const pageErrors = [];
@@ -88,7 +92,6 @@ test('HU05-E2E Angular guarda el cambio, PostgreSQL lo audita y la API aplica el
   await history.getByText(admin.name, { exact: false }).waitFor();
   const timestamp = await history.locator('time').getAttribute('datetime');
   assert.equal(Date.parse(timestamp), Date.parse(change.changedAt));
-  await administrator.screenshot({ path: `${results}/02-historial-escritorio.png` });
 
   const currentSession = await (await reception.request.get('/api/session')).json();
   assert.equal(currentSession.csrfToken, originalSession.csrfToken);
@@ -114,6 +117,19 @@ test('HU05-E2E Angular guarda el cambio, PostgreSQL lo audita y la API aplica el
     SELECT version FROM reparix.schema_migrations WHERE version='009-internal-user-role-changes'`);
   assert.equal(migration.rowCount, 1);
 
+  await panel.getByLabel('Nuevo rol').selectOption('recepcion');
+  const [restored] = await Promise.all([
+    administrator.waitForResponse(result => result.url().endsWith(route) && result.request().method() === 'POST'),
+    submit.click(),
+  ]);
+  assert.equal(restored.status(), 201);
+  await administrator.reload();
+  await administrator.getByRole('button', { name: 'Roles y permisos' }).click();
+  await selectAccount(administrator, target.id);
+  await history.getByText('Técnico → Recepción').waitFor();
+  await history.getByText('Recepción → Técnico').waitFor();
+  await panel.screenshot({ path: `${results}/02-historial-escritorio.png` });
+
   await selectAccount(administrator, admin.id);
   await panel.getByLabel('Nuevo rol').selectOption('recepcion');
   await panel.getByText('Este cambio se aplicará a tu sesión actual.').waitFor();
@@ -125,6 +141,7 @@ test('HU05-E2E Angular guarda el cambio, PostgreSQL lo audita y la API aplica el
   await writeFile(`${results}/resultado.json`, JSON.stringify({
     cambioHttp: response.status(), autoescalamientoHttp: selfPromotion.status(),
     catalogoTecnicosAntesHttp: techniciansBefore.status(), catalogoTecnicosDespuesHttp: techniciansAfter.status(),
-    directorioAdministrativoHttp: directoryDenied.status(), migracion: migration.rows[0].version, postgresql: rows[0],
+    directorioAdministrativoHttp: directoryDenied.status(), regresoARecepcionHttp: restored.status(),
+    migracion: migration.rows[0].version, postgresql: rows[0],
   }, null, 2) + '\n');
 });

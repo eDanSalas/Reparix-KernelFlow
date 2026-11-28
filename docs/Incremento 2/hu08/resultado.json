@@ -1,0 +1,18 @@
+{
+  "cancelacionHttp": 201,
+  "estadoIncompatibleHttp": 409,
+  "sinPermisoHttp": 403,
+  "sinMotivoHttp": 422,
+  "migracion": "013-order-cancellation",
+  "folio": "RPX-000000000001",
+  "estado": "Cancelado",
+  "version": 6,
+  "entregasRegistradas": 0,
+  "postgresql": {
+    "anterior": "En diagnóstico",
+    "actual": "Cancelado",
+    "motivo": "El cliente solicitó finalizar el servicio antes de iniciar la reparación.",
+    "responsableId": "1cd74bc0-5c15-4c1c-b5dd-42203fe3629a",
+    "fecha": "2026-11-27T16:18:19.892193+00:00"
+  }
+}

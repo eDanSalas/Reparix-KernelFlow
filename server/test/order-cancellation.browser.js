@@ -6,7 +6,7 @@ import { chromium } from 'playwright-core';
 import { demoAcceptance, startBudgetFixture } from './fixtures/budget.js';
 
 const results = 'test-results/hu08';
-const reason = 'El cliente solicitó finalizar el servicio antes de iniciar la reparación.';
+const reason = 'El cliente solicitó cancelar la orden y recoger el equipo sin reparación. Caso REP-08.';
 
 async function login(page, fixture, username) {
   await page.goto(fixture.url);
@@ -49,7 +49,7 @@ test('HU08-E2E Angular cancela con motivo y PostgreSQL conserva la custodia y el
   await mkdir(results, { recursive: true });
 
   const { owner, users, rec, tech, call, post } = fixture;
-  const active = await fixture.prepareOrder('HU08-CANCELACION', { moveToPending: false });
+  const active = await fixture.prepareOrder('REP-08-CANCELACION', { moveToPending: false });
   const incompatible = await fixture.prepareOrder('HU08-EN-REPARACION');
   await post(incompatible.route + '/budget-communications', rec, { presupuestoId: incompatible.current.id });
   await post(incompatible.route + '/budget-acceptances', rec, { presupuestoId: incompatible.current.id, ...demoAcceptance });

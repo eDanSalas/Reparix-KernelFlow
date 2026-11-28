@@ -1,0 +1,121 @@
+9 121 paragraphs 4 tables 1 sections 20 shapes 20 images SHA256=4375c6673299fe1d24957130ac32531cf752b12258b37eadb3cd8c31f44a2429
+P0 [Title] REPARIX
+P1 [Title] Artefacto 9. Metodología Ágil KernelFlow
+T3 [Table Grid]
+Nombre del Proyecto | Reparix (Sistema de Seguimiento de Reparaciones)
+Versión del documento | 1.0
+Fecha | 27/11/2026
+Root Dispatcher | Diego Adriel Segura Ramírez
+Interrupt Daemon | Eric Daniel Salas Martínez
+Execution Threads | Luis Alberto Hernández Velasco; / Juan Carlos Uriarte Padillas; / Héctor Oswaldo Villegas Pérez
+P5 [Normal] Reparix (Sistema de Seguimiento de Reparaciones)
+P20 [Heading 1] 1 Review Interna del Clock Cycle 2 (Sprint 2)
+T21 [Normal Table]
+Historia del Clock Cycle 2 | ¿Cumple toda la definición de terminado? | Evidencia | Terminada / No terminada
+HU-02 · Registrar rechazo del presupuesto | Sí. Se verificaron el rechazo de la revisión vigente con canal y evidencia, su persistencia en el historial, el bloqueo de la reparación y la conservación de la custodia. | Imágenes HU-02 | Terminada
+HU-04 · Registrar usuarios internos | Sí. Se verificaron el rechazo de la revisión vigente con canal y evidencia, su persistencia en el historial, el bloqueo de la reparación y la conservación de la custodia. | Imágenes HU-04 | Terminada
+HU-05 · Gestionar roles y permisos | Sí. Se verificaron el cambio administrativo de rol con historial, la aplicación de los permisos a una sesión abierta y el bloqueo de cambios no autorizados. | Imágenes HU-05 | Terminada
+HU-06 · Desactivar usuarios internos | Sí. Se verificaron la desactivación con autor y fecha, la revocación de sesiones, el rechazo de nuevos accesos y la conservación de la autoría anterior. | Imágenes HU-06 | Terminada
+HU-07 · Confirmar entrega física | Sí. Se verificaron la entrega desde Listo para recoger, el registro de receptor, evidencia, responsable y fecha, el bloqueo antes de que la orden esté lista y un reintento sin duplicados. | Imágenes HU-07 | Terminada
+HU-08 · Registrar cancelación | Sí. Se verificaron la cancelación con motivo, responsable y fecha, la conservación de la custodia y el rechazo de intentos sin motivo, sin permiso o en un estado incompatible. | Imágenes HU-08 | Terminada
+HU-09 · Registrar devolución física del equipo | No. Quedó pendiente registrar la devolución de equipos con servicio cancelado o presupuesto rechazado y dejar constancia del fin de la custodia. | No hay captura ni resultado de prueba que demuestre el cambio a Devuelto y su registro en el historial. | No terminada
+HU-10 · Acceder de forma segura al seguimiento | No. Quedó pendiente habilitar el acceso del cliente a sus propias órdenes mediante una credencial vigente. | No hay pruebas que demuestren el acceso a órdenes propias y el rechazo de credenciales inválidas o vencidas y de consultas a órdenes ajenas. | No terminada
+HU-11 · Consultar el avance de una reparación. | No. Quedó pendiente mostrar al cliente el estado de su orden, la última actualización y el resumen autorizado. | No hay captura de la vista de seguimiento ni resultado de prueba que verifique los datos mostrados. | No terminada
+HU-12 · Proteger información interna del taller | No. Quedó pendiente aplicar las restricciones de visibilidad al seguimiento del cliente. | No hay pruebas de interfaz ni de API que demuestren que se excluyen las notas internas y los datos de otros clientes. | No terminada
+P23 [Normal] Imágenes HU-02
+P24 [Normal] Historial del rechazo
+P25 [Normal]  [imgs: 1]
+P26 [Normal] Captura del rechazo
+P27 [Normal]  [imgs: 1]
+P28 [Normal] Bloqueo de Reparación
+P29 [Normal]  [imgs: 1]
+P30 [Normal] Imágenes HU-04
+P31 [Normal] Alta en el directorio
+P32 [Normal]  [imgs: 1]
+P33 [Normal] Formulario de alta
+P34 [Normal]  [imgs: 1]
+P35 [Normal] Rechazo de duplicado
+P36 [Normal]  [imgs: 1]
+P37 [Normal] Imágenes HU-05
+P38 [Normal] Historial del cambio a recepción del técnico
+P39 [Normal]  [imgs: 1]
+P40 [Normal] Selección del nuevo rol
+P41 [Normal]  [imgs: 1]
+P42 [Normal] Imágenes HU-06
+P43 [Normal] Cuenta inactiva con historial
+P44 [Normal]  [imgs: 1]
+P45 [Normal] Confirmación de desactivación
+P46 [Normal]  [imgs: 1]
+P47 [Normal] Comprobante con la autora original
+P48 [Normal]  [imgs: 1]
+P49 [Normal] Imágenes HU-07
+P50 [Normal] Entrega guardada y movimiento a Entregado
+P51 [Normal]  [imgs: 2]
+P52 [Normal] Confirmación y reintento tras perder la respuesta
+P53 [Normal]  [imgs: 2]
+P54 [Normal] Imágenes HU-08
+P55 [Normal] Orden cancelada con custodia e historial
+P56 [Normal]  [imgs: 1]
+P57 [Normal] Confirmación con motivo
+P58 [Normal]  [imgs: 1]
+P63 [Heading 1] 2 Retrospective final de los Clock Cycle
+T64 [Normal Table]
+¿Qué funcionó en los dos Clock Cycle? | ¿Qué no funcionó? | Lección Aprendida | Responsable
+La Review del Clock Cycle 1 validó HU-01 y HU-03. En el segundo ciclo terminamos las cuatro historias reprogramadas y entregamos HU-07 y HU-08. | Los bloqueos del primer ciclo retrasaron HU-02, HU-04, HU-05 y HU-06. Al retomarlas en el segundo ciclo, quedó menos tiempo para las nuevas. HU-09 a HU-12 quedaron pendientes. | Planificar según la capacidad del equipo, reservar tiempo para los pendientes y reordenar la Ready Queue en cuanto un bloqueo ponga en riesgo el objetivo. | Diego Adriel Segura Ramírez / Root Dispatcher
+Aplicamos KernelFlow con Dailys, tarjetas CRC y seguimiento de acuerdos. En el segundo ciclo aclaramos en la Daily las historias prioritarias. | Las dudas sobre la dinámica de trabajo, los retrasos y las ausencias en la Daily afectaron la coordinación y el reparto de tareas. | Registrar cada bloqueo con un responsable y una fecha de revisión. Acordar una redistribución de tareas si alguien falta o un bloqueo persiste. | Eric Daniel Salas Martínez / Interrupt Daemon
+Las pruebas TDD verificaron que solo se puede iniciar una reparación con la autorización del presupuesto vigente. Siguieron en verde después de integrar los cambios. | Los errores con el archivo .env y las dudas sobre el flujo de Git retrasaron el arranque y la subida de cambios. | Validar la configuración y ejecutar las pruebas antes de iniciar una historia. Acordar el flujo de Git e identificar en cada cambio su historia y prueba. | Luis Alberto Hernández Velasco / Execution Thread
+La rotación en parejas permitió que el integrante con problemas de arranque siguiera revisando las pruebas de HU-03 como copiloto. | La reinstalación de Reparix y el arranque de PostgreSQL en contenedor limitaron la ejecución local de pruebas en el primer ciclo. | Probar la instalación desde cero en cada equipo al inicio del ciclo. Usar la rotación en parejas mientras se resuelven los bloqueos de entorno. | Juan Carlos Uriarte Padilla / Execution Thread
+Las pruebas de integración y los recorridos en navegador respaldaron el cierre de seis historias del segundo ciclo. | En la Review del primer ciclo detectamos que los folios largos complicaban la captura y la consulta de órdenes. | Convertir los comentarios de la Review en criterios que puedan probarse. Para los folios nuevos, comprobar el formato acordado RPX-número. | Héctor Oswaldo Villegas Pérez / Execution Thread
+P66 [Normal] Captura de la reunión
+P67 [Normal]  [imgs: 2]
+P68 [Normal] Hora de Inicio: 11:00 a.m.
+P69 [Normal] Hora de Fin: 11:30 a.m.
+P70 [Normal] Participantes
+P71 [Normal] Diego Adriel Segura Ramírez – Root Dispatcher 
+P72 [Normal] Eric Daniel Salas Martínez – Interrupt Daemon
+P73 [Normal] Luis Alberto Hernández Velasco – Execution Thread
+P74 [Normal] Juan Carlos Uriarte Padilla – Execution Thread
+P75 [Normal] Héctor Oswaldo Villegas Pérez – Execution Thread
+P76 [Normal] En la imagen los integrantes Eric Daniel Salas Martínez, Diego Adriel Segura Ramírez y Juan Carlos Uriarte padilla aparecen juntos debido a que se encontraban en el mismo lugar.
+P82 [Heading 1] 3 Product Backlog Final
+P83 [Normal] Captura de la Ready Queue (Product Backlog) final
+P84 [Normal]  [imgs: 1]
+P85 [Normal] Posterior al desarrollo del Clock Cycle 2, quedaron pendientes las 4 historias de usuario que se muestran en la pantalla, ya se encuentran ordenadas y son las siguientes:
+P86 [Heading 2] HU-09 Registrar devolución física
+P87 [Normal] Clock Cycle 2
+P88 [Normal] Como personal de recepción, quiero documentar la devolución de un equipo cuyo servicio fue cancelado o rechazado, para dejar evidencia del fin de la custodia del taller.
+P89 [Normal] Valor. Previene pérdidas y reclamos sobre equipos devueltos.
+P90 [Normal] Condiciones de aceptación
+P91 [Normal] 1. Para una orden con servicio cancelado o presupuesto rechazado, al confirmar la devolución se registran receptor, evidencia, fecha y hora y responsable, se agrega el movimiento al historial y la orden pasa a Devuelto.
+P92 [Normal] 2. Si la orden no tiene un servicio cancelado ni un presupuesto rechazado, se rechaza la devolución sin modificar el estado.
+P93 [Normal] 3. Un segundo envío de la misma devolución no genera duplicados.
+P94 [Heading 2] HU-10 Acceder al seguimiento propio
+P95 [Normal] Clock Cycle 2
+P96 [Normal] Como cliente, quiero acceder de forma segura al seguimiento de mis órdenes, para consultar mis equipos sin exponer información de otros clientes.
+P97 [Normal] Valor. Ofrece autoservicio manteniendo la privacidad.
+P98 [Normal] Condiciones de aceptación
+P99 [Normal] 1. Con una credencial vigente vinculada al cliente se permite consultar exclusivamente las órdenes asociadas a su identidad.
+P100 [Normal] 2. Credenciales inválidas o vencidas y órdenes ajenas se rechazan sin revelar información.
+P101 [Normal] 3. Conocer el folio de otra orden no permite consultarla.
+P102 [Heading 2] HU-11 Consultar avance de reparación
+P103 [Normal] Clock Cycle  2
+P104 [Normal] Como cliente, quiero consultar el estado y última actualización de mi equipo, para conocer el avance sin llamar constantemente al taller.
+P105 [Normal] Valor. Reduce incertidumbre y consultas de seguimiento.
+P106 [Normal] Condiciones de aceptación
+P107 [Normal] 1. Al consultar una orden propia se muestran estado, última actualización y resumen autorizado procedentes de los datos persistidos.
+P108 [Normal] 2. La consulta no modifica el estado ni los registros operativos.
+P109 [Normal] 3. Ante falla de servicio, se comunica el error sin presentar datos antiguos como actuales.
+P110 [Heading 2] HU-12 Proteger información interna
+P111 [Normal] Clock Cycle 2
+P112 [Normal] Como responsable del taller, quiero excluir notas internas y datos ajenos de la consulta del cliente, para preservar confidencialidad de información operativa y personal.
+P113 [Normal] Valor. Evita filtraciones por vistas o API.
+P114 [Normal] Condiciones de aceptación
+P115 [Normal] 1. La consulta solo entrega campos autorizados para la identidad y orden solicitadas.
+P116 [Normal] 2. Notas internas y datos ajenos no aparecen ni en interfaz ni en respuesta de API.
+P117 [Normal] 3. Una consulta directa de orden ajena se deniega sin exponer su contenido.
+P119 [Normal] Tablero al Cierre del Clock Cycle 2
+P120 [Normal]  [imgs: 1]
+P122 [Heading 1] 4 Declaración de uso de IA
+T123 [Normal Table]
+Herramienta de IA | Para qué se usó (código, pruebas o documento) | Integrante que la usó | Quién revisó y validó lo generado
+ChatGPT | Documento | Eric Daniel Salas Martínez | Diego Adriel Segura Ramírez

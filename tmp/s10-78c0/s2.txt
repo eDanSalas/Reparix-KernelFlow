@@ -1,0 +1,106 @@
+2 115 paragraphs 8 tables 1 sections 12 shapes 12 images SHA256=324436b7554dfaa66f7e0e2f8709b3625f4aee47783eb866b23e2e8fb336d640
+P0 [Title] REPARIX
+P1 [Title] Artefacto 2. Metodología Ágil KernelFlow
+P2 [Title] Desarrollo Clock Cycle 1
+T4 [Table Grid]
+Nombre del proyecto | Reparix (Sistema de Seguimiento de Reparaciones)
+Versión del documento | 1.0
+Fecha | 18/11/2026
+Root Dispatcher | Diego Adriel Segura Ramírez
+Interrupt Daemon | Eric Daniel Salas Martínez
+Execution Threads | Luis Alberto Hernández Velasco; / Juan Carlos Uriarte Padillas; / Héctor Oswaldo Villegas Pérez
+P6 [Normal] Reparix (Sistema de Seguimiento de Reparaciones)
+P21 [Heading 1] 1 Registro del Daily
+T22 [Normal Table]
+Integrante | Rol | ¿Qué avancé hacia el Objetivo? | ¿Qué haré hoy? | ¿Qué me bloquea?
+Diego Adriel Segura | Root Dispatcher | Ir completando y llenando el producto backlog con respecto a lo que se desarrolló del Clock Cycle 1. | Explicaré y responderé dudas del Product Backlog y sus historias de usuario. / Ayudar a generar las tarjetas de CRC. / Actualizar el Product Backlog con lo que se realicé hoy. | Errores en la herramienta de gestión, aunque aparentemente haga invitaciones, no le llegan a un compañero.
+Eric Daniel Salas | Interrupt Daemon | Dirigir y resolver dudas con respecto a la metodología y TDD para la historia de usuario 1. | Iniciar, Dirigir y Cerrar la Daily. / Generar tarjetas CRC. / Responder dudas y dirigir a los Execution Threads durante el desarrollo TDD. | Explicaciones no claras durante la daily.
+Luis Alberto Hernández | Execution Threads | Revisar y desarrollar pruebas TDD para la historia de usuario 1. | Desarrollar TDD y revisar la lógica de mis otros compañeros, según la pareja que me toque en el ciclo correspondiente. | Errores al arrancar el proyecto debido al entorno.
+Juan Carlos Uriarte | Execution Threads | Revisar la lógica y apoyar como copiloto en el TDD junto a mi pareja correspondiente en el ciclo. | Desarrollar TDD y revisar la lógica de mis otros compañeros, según la pareja que me toque en el ciclo correspondiente. | Errores al arrancar el proyecto debido al equipo.
+Héctor Oswaldo Villegas | Execution Threads | Revisar y desarrollar pruebas TDD para la historia de usuario 1. | Desarrollar TDD y revisar la lógica de mis otros compañeros, según la pareja que me toque en el ciclo correspondiente. | Errores al arrancar el proyecto debido al motor de Docker.
+P36 [Heading 1] 2 Bloqueos detectados con acuerdo y responsables
+P37 [Normal] Bloqueo Técnico (Diego Adriel Segura Ramírez): la herramienta de gestión no me permitía administrar adecuadamente los integrantes del equipo.
+P38 [Normal] Bloqueo en Daily (Eric Daniel Salas Martínez): surgió un breve bloqueo con respecto al entendimiento y forma de trabajar el día de hoy, específicamente en la explicación y acuerdos para el trabajo.
+P39 [Normal] Bloqueos Técnicos (Héctor Oswaldo Villegas Pérez): surgió un bloqueo al momento de intentar rearrancar el proyecto junto a las pruebas en rojo, obteniendo errores que no tengo disponible la base de datos.
+P40 [Normal] Bloqueos Técnicos (Luis Alberto Hernandez Velasco): surgió un bloqueo al momento de intentar rearrancar el proyecto junto a las pruebas en rojo, obteniendo errores en el entorno (.env).
+P41 [Normal] Bloqueos Técnicos (Juan Carlos Uriarte Padilla): surgió un bloqueo al momento de reinstalar el proyecto desde el repositorio.
+P42 [Normal] Acuerdos
+P43 [Normal] Buscar soluciones y alternativas para errores en las herramientas de gestión para evitar que algún integrante quedé fuera del proyecto, así como una mejora comunicativa y una dicción más clara para que todo quede claro dentro del rango de tiempo de la daily.
+P44 [Normal] Responsables: Diego Adriel Segura Ramírez y Eric Daniel Salas Martínez
+P45 [Normal] Tener instaladas las tecnologías necesarias, y tener listo todo para arrancar el proyecto en futuros trabajos/incrementos para evitar los percances que se dieron en esta primera sesión.
+P46 [Normal] Responsables: Luis Alberto Hernández Velasco, Juan Carlos Uriarte Padilla, Héctor Oswaldo Villegas Pérez.
+P49 [Heading 1] 3 Tarjetas CRC
+P50 [Heading 1] HU-01 Registrar aceptación del presupuesto
+T51 [Normal Table]
+Clase: RegistroAceptacionPresupuesto | Clase: RegistroAceptacionPresupuesto
+Responsabilidades (qué hace) | Colaboradores (con quién)
+•  Comprobar que quien registra la aceptación tiene permiso para hacerlo; denegar el registro si no está autorizado. / •  Validar el presupuesto vigente, el canal, la evidencia y el responsable; rechazar el registro si falta un dato obligatorio. / •  Guardar la aceptación vinculada a la orden de reparación y a la versión vigente del presupuesto. / •  Conservar la fecha, la hora y el autor de la aceptación en el historial. / •  Registrar la autorización sin iniciar automáticamente la reparación. | ControlAcceso / Verifica el permiso del usuario para registrar la aceptación. / Presupuesto / Proporciona la versión vigente comunicada al cliente. / OrdenReparacion / Identifica la orden a la que corresponde la aceptación. / DecisionPresupuesto / Conserva la aceptación, su canal, evidencia y responsable. / Historial / Registra la decisión con fecha, hora y autor.
+P52 [Heading 1] HU-03 Validar autorización vigente
+T53 [Normal Table]
+Clase: ValidadorAutorizacionReparacion | Clase: ValidadorAutorizacionReparacion
+Responsabilidades (qué hace) | Colaboradores (con quién)
+•  Comprobar que existe una aceptación válida para la versión actual del presupuesto. / •  Verificar que el usuario tiene un rol autorizado para iniciar la reparación. / •  Permitir la transición definida a En reparación solo cuando se cumplen ambas validaciones. / •  Denegar la transición ante una decisión inexistente, rechazada o de una versión anterior, sin modificar el estado ni registrar un éxito en el historial. / •  Exigir una aceptación de la nueva versión cuando cambia el presupuesto. | Presupuesto / Informa cuál es la versión actual del presupuesto. / DecisionPresupuesto / Proporciona la decisión registrada y la versión aceptada. / ControlAcceso / Comprueba que el rol permite iniciar la reparación. / OrdenReparacion / Aplica la transición definida a En reparación si se autoriza. / Historial / Conserva la transición exitosa; no registra éxito si se deniega.
+P54 [Heading 1] HU-02 Registrar rechazo del presupuesto
+T55 [Normal Table]
+Clase: RegistroRechazoPresupuesto | Clase: RegistroRechazoPresupuesto
+Responsabilidades (qué hace) | Colaboradores (con quién)
+•  Verificar que el personal de recepción está autorizado para registrar el rechazo. / •  Validar la orden, la versión vigente del presupuesto, el canal, la evidencia y el responsable; no guardar la decisión si falta un dato obligatorio. / •  Guardar el rechazo asociado a la orden y a la versión vigente del presupuesto. / •  Registrar la decisión en el historial con fecha, hora y usuario responsable. / •  Impedir el avance a En reparación mientras exista un rechazo vigente, sin registrar entrega ni devolución física. | ControlAcceso / Comprueba el permiso para registrar el rechazo. / Presupuesto / Proporciona la versión vigente comunicada al cliente. / DecisionPresupuesto / Conserva el rechazo con canal, evidencia y responsable. / OrdenReparacion / Identifica la orden y bloquea su avance ante un rechazo vigente. / Historial / Guarda el rechazo con fecha, hora y autor.
+P56 [Heading 1] HU-05 Gestionar roles y permisos
+T57 [Normal Table]
+Clase: GestorRolesPermisos | Clase: GestorRolesPermisos
+Responsabilidades (qué hace) | Colaboradores (con quién)
+•  Permitir asignar o modificar roles y permisos únicamente a una cuenta administrativa autorizada. / •  Asociar los roles y permisos con la cuenta interna correspondiente. / •  Impedir el escalamiento de privilegios no autorizado, incluido el intento del propio usuario. / •  Guardar los cambios de roles y permisos con su historial. / •  Hacer que la API rechace operaciones incompatibles con el rol, incluso cuando se omite la interfaz. | ControlAcceso / Verifica la autorización administrativa y los permisos en la API. / UsuarioInterno / Identifica la cuenta cuyos roles o permisos se modifican. / Rol / Define las funciones asignadas a la cuenta interna. / Permiso / Define las operaciones que puede realizar cada cuenta según su rol. / Historial / Conserva los cambios efectuados sobre roles y permisos.
+P58 [Heading 1] HU-04 Registrar usuarios internos
+T59 [Normal Table]
+Clase: RegistroUsuariosInternos | Clase: RegistroUsuariosInternos
+Responsabilidades (qué hace) | Colaboradores (con quién)
+•  Comprobar los permisos administrativos antes de permitir el registro de una cuenta interna. / •  Validar los datos obligatorios y que el rol elegido esté permitido. / •  Comprobar que el identificador único no corresponde a una cuenta existente. / •  Crear una cuenta individual y única con los datos válidos y el rol permitido. / •  Rechazar registros duplicados o intentos sin permisos administrativos, sin crear otra cuenta. | ControlAcceso / Comprueba que quien registra tiene permisos administrativos. / UsuarioInterno / Representa la cuenta individual y sus datos obligatorios. / Rol / Proporciona el rol permitido para la nueva cuenta. / RepositorioUsuarios / Consulta la unicidad del identificador y almacena la cuenta.
+P60 [Heading 1] HU-06 Desactivar usuarios internos
+T61 [Normal Table]
+Clase: GestorDesactivacionUsuarios | Clase: GestorDesactivacionUsuarios
+Responsabilidades (qué hace) | Colaboradores (con quién)
+•  Permitir la desactivación de cuentas únicamente al administrador autorizado. / •  Marcar la cuenta interna como desactivada. / •  Registrar quién realizó la desactivación y cuándo ocurrió. / •  Impedir nuevos inicios de sesión y operaciones posteriores de la cuenta desactivada. / •  Conservar los registros históricos asociados al usuario original. | ControlAcceso / Verifica al administrador y rechaza operaciones de cuentas desactivadas. / UsuarioInterno / Conserva la identidad de la cuenta y su estado desactivado. / GestorSesiones / Impide nuevas sesiones y el uso posterior de sesiones de esa cuenta. / RepositorioUsuarios / Guarda el estado desactivado sin eliminar la identidad del usuario. / Historial / Registra quién desactivó la cuenta y cuándo, y conserva su autoría previa.
+P77 [Heading 1] 4 Captura de cada prueba en rojo, con su mensaje de fallo.
+P78 [Normal]  [imgs: 1]
+P79 [Normal]  [imgs: 1]
+P80 [Normal]  [imgs: 1]
+P81 [Normal]  [imgs: 1]
+P82 [Normal]  [imgs: 1]
+P83 [Normal]  [imgs: 1]
+P84 [Normal]  [imgs: 1]
+P85 [Normal]  [imgs: 1]
+P86 [Normal]  [imgs: 1]
+P87 [Heading 1] 5 Autor de cada prueba
+P88 [Normal] Prueba 1 – Corresponde a Historia de Usuario 1
+P89 [Normal] Autor: Héctor Oswaldo Villegas Pérez
+P90 [Normal] Copiloto: Juan Carlos Uriarte Padilla
+P91 [Normal] Prueba 2 – Corresponde a Historia de Usuario 1
+P92 [Normal] Autor: Luis Alberto Hernández Velasco
+P93 [Normal] Copiloto: Juan Carlos Uriarte Padilla
+P94 [Normal] Prueba 3 – Corresponde a Historia de Usuario 1
+P95 [Normal] Autor: Héctor Oswaldo Villegas Pérez
+P96 [Normal] Copiloto: Juan Carlos Uriarte Padilla
+P97 [Normal] Prueba 4 – Corresponde a Historia de Usuario 1
+P98 [Normal] Autor: Luis Alberto Hernández Velasco
+P99 [Normal] Copiloto: Juan Carlos Uriarte Padilla
+P100 [Normal] Prueba 5 – Corresponde a Historia de Usuario 1
+P101 [Normal] Autor: Héctor Oswaldo Villegas Pérez
+P102 [Normal] Copiloto: Juan Carlos Uriarte Padilla
+P103 [Normal] Prueba 6 – Corresponde a Historia de Usuario 1
+P104 [Normal] Autor: Luis Alberto Hernández Velasco
+P105 [Normal] Copiloto: Juan Carlos Uriarte Padilla
+P106 [Normal] Prueba 7 – Corresponde a Historia de Usuario 1
+P107 [Normal] Autor: Héctor Oswaldo Villegas Pérez
+P108 [Normal] Copiloto: Juan Carlos Uriarte Padilla
+P109 [Normal] Prueba 8 – Corresponde a Historia de Usuario 1
+P110 [Normal] Autor: Luis Alberto Hernández Velasco
+P111 [Normal] Copiloto: Juan Carlos Uriarte Padilla
+P112 [Normal] Prueba 9 – Corresponde a Historia de Usuario 1
+P113 [Normal] Autor: Héctor Oswaldo Villegas Pérez
+P114 [Normal] Copiloto: Luis Alberto Hernández Velasco
+P115 [Heading 1] 6 Captura del Tablero Actualizado
+P116 [Normal] Tablero con las actividades en curso (desarrollo TDD) para la Historia de Usuario 1 y sus actividades.
+P117 [Normal]  [imgs: 1]
+P120 [Normal] Product Backlog Actualizado (únicamente cambios en lo que se comenzó a desarrollar)
+P121 [Normal]  [imgs: 1]
+P122 [Normal]  [imgs: 1]

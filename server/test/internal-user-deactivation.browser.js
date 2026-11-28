@@ -34,11 +34,12 @@ async function lookupOrder(page, folio) {
 }
 
 test('HU06-E2E Angular desactiva la cuenta y PostgreSQL conserva la autoría original', { timeout: 60000 }, async t => {
-  const admin = { id: randomUUID(), name: 'Administración Demo HU-06', role: 'administrador' };
+  const admin = { id: randomUUID(), name: 'Elena Administración Demo', role: 'administrador' };
   const replacement = { id: randomUUID(), name: 'Administración de respaldo', role: 'administrador' };
+  const receptionist = { id: randomUUID(), name: 'Camila Recepción Demo', role: 'recepcion' };
   const fixture = await startBudgetFixture({
     port: Number(process.env.REPARIX_BROWSER_PORT || 3001),
-    extraUsers: { administrador: admin, respaldo: replacement },
+    extraUsers: { administrador: admin, respaldo: replacement, recepcion: receptionist },
   });
   let browser;
   t.after(async () => {
@@ -48,7 +49,7 @@ test('HU06-E2E Angular desactiva la cuenta y PostgreSQL conserva la autoría ori
   browser = await chromium.launch({ channel: process.env.REPARIX_BROWSER_CHANNEL || 'msedge' });
   await mkdir(results, { recursive: true });
 
-  const { order } = await fixture.prepareOrder('HU06-E2E', { moveToPending: false });
+  const { order } = await fixture.prepareOrder('REP-06-AUTORIA', { moveToPending: false });
   const target = fixture.users.recepcion;
   const route = `/api/internal-users/${target.id}/deactivations`;
   const page = await browser.newPage({ baseURL: fixture.url, viewport: { width: 390, height: 844 } });
@@ -89,7 +90,7 @@ test('HU06-E2E Angular desactiva la cuenta y PostgreSQL conserva la autoría ori
   await access.getByText(admin.name, { exact: false }).waitFor();
   assert.equal(Date.parse(await access.locator('time').getAttribute('datetime')), Date.parse(deactivation.changedAt));
   assert.equal(await access.getByRole('button', { name: 'Desactivar cuenta' }).count(), 0);
-  await page.screenshot({ path: `${results}/02-cuenta-inactiva-escritorio.png`, fullPage: true });
+  await page.getByRole('region', { name: 'Gestión de roles' }).screenshot({ path: `${results}/02-cuenta-inactiva-escritorio.png` });
 
   const rejectedRead = await reception.request.get(`/api/orders/${order.folio}`);
   assert.equal(rejectedRead.status(), 401);

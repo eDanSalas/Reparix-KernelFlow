@@ -1,0 +1,17 @@
+{
+  "cambioHttp": 201,
+  "autoescalamientoHttp": 403,
+  "catalogoTecnicosAntesHttp": 200,
+  "catalogoTecnicosDespuesHttp": 403,
+  "directorioAdministrativoHttp": 403,
+  "migracion": "009-internal-user-role-changes",
+  "postgresql": {
+    "accountId": "238ecd0b-0868-4353-8753-f370e92bf34b",
+    "username": "recepcion",
+    "role": "tecnico",
+    "previousRole": "recepcion",
+    "newRole": "tecnico",
+    "actorId": "5330ce64-1530-4cee-b0d9-7deab008ba28",
+    "changedAt": "2026-11-27T16:18:27.873Z"
+  }
+}

@@ -1,5 +1,10 @@
 export class HttpError extends Error{constructor(status,message,fields){super(message);this.status=status;this.fields=fields;}}
 export const uuidPattern=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+export function normalizeOrderFolio(value) {
+  const folio = /^RPX-0[0-9]{11}$/.test(value) ? value.replace(/^RPX-0+/, 'RPX-') : value;
+  if (!/^RPX-[1-9][0-9]{0,11}$/.test(folio)) throw new HttpError(404, 'Orden no encontrada.');
+  return folio;
+}
 function validateOrderStateInput(body, states){
  if(!body||typeof body!=='object'||Array.isArray(body)||Object.keys(body).some(k=>!['state','expectedVersion','note'].includes(k)))throw new HttpError(422,'Datos de transición no válidos.');
  if(!states.includes(body.state))throw new HttpError(422,'El estado solicitado no es válido para esta operación.');

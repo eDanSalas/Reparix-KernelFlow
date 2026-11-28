@@ -22,6 +22,8 @@ Abre [Reparix](http://localhost:3000). Si necesitas una cuenta de recepción, cr
 
 PostgreSQL se publica en `127.0.0.1:15432` con este Compose. Si conservas un `.env` generado con el puerto `55432`, ajusta `DATABASE_URL` y `OWNER_DATABASE_URL` al puerto publicado. Conserva las credenciales y el volumen existentes. Ejecuta `npm run db:migrate` al actualizar para aplicar las migraciones pendientes. La migración `008` agrega el canal de rechazo, vinculado al historial de la orden. Los rechazos anteriores a la migración se siguen mostrando con los datos que se registraron originalmente.
 
+Los folios siguen la secuencia `RPX-1`, `RPX-2`, …, `RPX-10`. La migración `018` quita los ceros iniciales de las órdenes existentes y conserva su número. Si tienes un comprobante anterior, también puedes consultar la orden con el folio impreso.
+
 ## Pruebas
 
 Ejecuta `npm test` para las pruebas unitarias y `npm run test:integration` para las pruebas con PostgreSQL. Estas últimas requieren que el usuario de migración pueda crear y eliminar bases temporales en el entorno local de pruebas.

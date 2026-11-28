@@ -1,0 +1,67 @@
+7 79 paragraphs 4 tables 1 sections 3 shapes 3 images SHA256=f1ec31b8df61f1e7ee20c86a3f3288086f5998a19d86f52c3079aeafde45dad9
+P0 [Title] REPARIX
+P1 [Title] Artefacto 7. Metodología Ágil KernelFlow
+T3 [Table Grid]
+Nombre del Proyecto | Reparix (Sistema de Seguimiento de Reparaciones)
+Versión del documento | 1.0
+Fecha | 25/11/2026
+Root Dispatcher | Diego Adriel Segura Ramírez
+Interrupt Daemon | Eric Daniel Salas Martínez
+Execution Threads | Luis Alberto Hernández Velasco; / Juan Carlos Uriarte Padillas; / Héctor Oswaldo Villegas Pérez
+P5 [Normal] Reparix (Sistema de Seguimiento de Reparaciones)
+P20 [Heading 1] 1 Registro del Daily
+P21 [Normal] Fecha: 26 de noviembre del 2026
+P22 [Normal] Hora de inicio: 8:00 a.m.
+P23 [Normal] Hora de fin: 8:10 a.m.
+T24 [Normal Table]
+Integrante | Rol | ¿Qué avancé hacia el Objetivo? | ¿Qué haré hoy? | ¿Qué me bloquea?
+Diego Adriel Segura | Root Dispatcher |  | Revisar las historias de usuario que fueron desarrolladas en el despliegue de hoy. | No hubo ningún bloqueo
+Eric Daniel Salas | Interrupt Daemon |  | Dirigir la Daily, registrar los blosqueos y dar seguimiento a los Execution Threads para llevar un desarrollo metodológico y de calidad. | No hubo ningún bloqueo
+Luis Alberto Hernández | Execution Threads | Seguir con el desarrollo para tener entregas de manera constante. | Integrar el código que se generó en las pruebas en la rama principal y desplegar la aplicación. | No hubo ningún bloqueo
+Juan Carlos Uriarte | Execution Threads | No asistió |  | 
+Héctor Oswaldo Villegas | Execution Threads |  | Integrar el código que se generó en las pruebas en la rama principal y desplegar la aplicación. | No hubo ningún bloqueo
+P26 [Normal] Seguimiento de Bloqueos
+P27 [Normal] No hubo bloqueos el día 25 de noviembre del 2026.
+P28 [Normal] Bloqueos y Acuerdos del día de hoy
+P29 [Normal] No hubo bloqueos el día de hoy y por tanto tampoco acuerdos para solucionarlos.
+P30 [Heading 1] 2 Integración
+P31 [Normal] Pull Request y Merge a la rama principal
+P33 [Normal] Autor: Luis Alberto Hernández Velasco
+P34 [Normal] Reviso: Héctor Oswaldo Villegas Pérez
+P35 [Normal] Ejecución de Suite de Pruebas Completa
+P38 [Heading 1] 3 Incremento 2 desplegado
+P39 [Normal] URL: https://reparixserver-production.up.railway.app/ [links: ['https://reparixserver-production.up.railway.app/']]
+P40 [Normal] Usuario 1 (Recepcionista): recepcion.demo
+P41 [Normal] Contraseña 1: recepcion.demo
+P42 [Normal] Usuario 2 (Técnico): tecnico.demo
+P43 [Normal] Contraseña 2: tecnicorp.demo
+P44 [Normal] Usuario 3 (Responsable de Taller): responsable.demo
+P45 [Normal] Contraseña 3: responsable.demo
+P47 [Heading 1] 4 Verificación de la definición de terminado
+T48 [Normal Table]
+Historia | Criterio de la definición de terminado | ¿Cumple? (Si/No) | Evidencia | Decisión del PO
+HU-02 |  | Si | Imagen 1 | 
+HU-05 |  | Si | Imagen 2 | 
+HU-04 |  | Si | Imagen 3 | 
+HU-06 |  | Si | Imagen 4 | 
+HU-07 |  | Si | Imagen 5 | 
+HU-08 |  | Si | Imagen 6 | 
+P49 [Normal] Imágenes de evidencia
+P50 [Normal] Imagen 1
+P52 [Normal] Imagen 2
+P54 [Normal] Imagen 3
+P56 [Normal] Imagen 4
+P58 [Normal] Imagen 5
+P60 [Normal] Imagen 6
+P62 [Heading 1] 5 Captura Tablero del Clock Cycle 2 (Sprint 2) actualizado
+P63 [Normal] Captura del tablero actualizado con las Historias de Usuario que cumplen la Definición de Terminado
+P64 [Normal]  [imgs: 1]
+P77 [Normal] Captura de la Ready Queue actualizada (Product Backlog) con las historias que cumplen la definición de terminado
+P78 [Normal]  [imgs: 1]
+P79 [Normal]  [imgs: 1]
+P80 [Heading 1] 6 Declaración de uso de IA
+T81 [Normal Table]
+Herramienta de IA | Para qué se usó (código, pruebas o documento) | Integrante que la usó | Quién revisó y validó lo generado
+Gemini | Código | Héctor Oswaldo Villegas Pérez | Luis Alberto Hernández Velasco
+Gemini | Código | Luis Alberto Hernández Velasco | Héctor Oswaldo Villegas Pérez 
+LINK https://reparixserver-production.up.railway.app/

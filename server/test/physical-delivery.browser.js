@@ -6,7 +6,7 @@ import { chromium } from 'playwright-core';
 import { demoAcceptance, startBudgetFixture } from './fixtures/budget.js';
 
 const results = 'test-results/hu07';
-const confirmation = { receptor: 'María Receptora Demo', evidencia: 'Acuse firmado HU-07, referencia demostrativa 001' };
+const confirmation = { receptor: 'Gabriel Receptor Demo', evidencia: 'Recibo de entrega firmado REP-07-024' };
 
 async function login(page, fixture, username) {
   await page.goto(fixture.url);
@@ -35,7 +35,7 @@ test('HU07-E2E Angular completa la reparación y recupera una entrega única des
   browser = await chromium.launch({ channel: process.env.REPARIX_BROWSER_CHANNEL || 'msedge' });
   await mkdir(results, { recursive: true });
 
-  const { order, route, current } = await fixture.prepareOrder('HU07-E2E', { moveToPending: false });
+  const { order, route, current } = await fixture.prepareOrder('REP-07-ENTREGA', { moveToPending: false });
   const reception = await browser.newPage({ viewport: { width: 390, height: 844 } });
   const technician = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   const errors = [];

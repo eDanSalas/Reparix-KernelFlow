@@ -1,0 +1,99 @@
+8 143 paragraphs 4 tables 1 sections 30 shapes 30 images SHA256=c36ec9bd2d0b98d620cced792b5f7ec4889ecbfbefd0dce9718a07255b5ebe13
+P0 [Title] REPARIX
+P1 [Title] Artefacto 8. Metodología Ágil KernelFlow
+T3 [Table Grid]
+Nombre del Proyecto | Reparix (Sistema de Seguimiento de Reparaciones)
+Versión del documento | 1.0
+Fecha | 26/11/2026
+Root Dispatcher | Diego Adriel Segura Ramírez
+Interrupt Daemon | Eric Daniel Salas Martínez
+Execution Threads | Luis Alberto Hernández Velasco; / Juan Carlos Uriarte Padillas; / Héctor Oswaldo Villegas Pérez
+P5 [Normal] Reparix (Sistema de Seguimiento de Reparaciones)
+P20 [Heading 1] 1 Registro del Daily
+P21 [Normal] Fecha: 26 de noviembre del 2026
+P22 [Normal] Hora de inicio: 8:07 a.m.
+P23 [Normal] Hora de fin: 8:17 a.m.
+T24 [Normal Table]
+Integrante | Rol | ¿Qué avancé hacia el Objetivo? | ¿Qué haré hoy? | ¿Qué me bloquea?
+Diego Adriel Segura | Root Dispatcher | Verificar que hasta ahora se cumplan todos los criterios de aceptación para la versión a desplegar. | Verificar que historias de usuario se cumplieron y actualizar el Jira. | No hubo ningún bloqueo.
+Eric Daniel Salas | Interrupt Daemon | Seguir con la metodología para entregar un producto desarrollado con calidad y de forma metodológica. | Dirigir la daily, registrar los bloqueos que puedan llegar a suceder y gestionar el tablero con lo que se complete en el día. | No hubo ningún bloqueo
+Luis Alberto Hernández | Execution Threads | Acercarse a la entrega final funcional, terminando de integrar historias de usuario. | Validar que el código funciona e integrar el código al repositorio, posteriormente ejecutar las pruebas para verificar que siguen en verde. | No hubo ningún bloqueo
+Juan Carlos Uriarte | Execution Threads | Verificar el avance de la versión casi final. | Revisar los cambios cumplan con la calidad y verificar el merge. | No hubo ningún bloqueo.
+Héctor Oswaldo Villegas | Execution Threads | Que estén verificables los cambios del código.  | Revisar que el código a integrar si cumpla con la lógica y la calidad adecuada antes de pasarlo al repositorio. | No hubo ningún bloqueo.
+P26 [Normal] Nueva hora de fin: 8:24 a.m.
+P27 [Normal] La nueva hora de fin es debido al cambio en lo solicitado en la rúbrica, se tomaron 2 minutos extra para definir parte de las actividades; y por tanto ya no se mostrará el Incremento 2 desplegado y funcionando (cambios de rubrica por parte de la maestra)
+P28 [Normal] Seguimiento de Bloqueos
+P29 [Normal] No hubo bloqueos el día 25 de noviembre del 2026.
+P30 [Normal] Bloqueos y Acuerdos del día de hoy
+P31 [Normal] No hubo bloqueos el día de hoy y por tanto tampoco acuerdos para solucionarlos.
+P36 [Heading 1] 2 Integración
+P37 [Normal] Pull Request y Merge a la rama principal
+P38 [Normal]  [imgs: 1]
+P39 [Normal]  [imgs: 1]
+P40 [Normal]  [imgs: 1]
+P41 [Normal] Autor: Luis Alberto Hernández Velasco
+P42 [Normal] Reviso como copiloto: Héctor Oswaldo Villegas Pérez
+P43 [Normal] Reviso el Pull Request y Merge: Juan Carlos Uriarte Padilla
+P44 [Normal] Ejecución de Suite de Pruebas Completa
+P45 [Normal]  [imgs: 1]
+P46 [Normal]  [imgs: 1]
+P47 [Normal]  [imgs: 1]
+P48 [Normal]  [imgs: 1]
+P49 [Normal]  [imgs: 1]
+P50 [Normal]  [imgs: 1]
+P51 [Normal]  [imgs: 1]
+P52 [Normal]  [imgs: 1]
+P53 [Normal]  [imgs: 1]
+P54 [Heading 1] 3 Verificación de la definición de terminado
+T55 [Normal Table]
+Historia | Criterio de la definición de terminado | ¿Cumple? (Si/No) | Evidencia | Decisión del PO
+HU-02 | Descripción del criterio debajo de la tabla | Si | Imágenes HU-02 | Acepto el comportamiento de HU-02 en el entorno local de pruebas. La decisión del cliente queda trazable, el taller no puede iniciar la reparación mientras el rechazo esté vigente y el equipo permanece bajo custodia. El cierre del incremento queda sujeto a la validación del Root Dispatcher y a la integración del PR con aprobación independiente.
+HU-05 | Descripción del criterio debajo de la tabla | Si | Imágenes HU-05 | Acepto HU-05 para el incremento. Administración puede asignar roles con un historial comprobable, y el backend aplica los permisos vigentes desde la siguiente solicitud, incluso en sesiones que ya estaban abiertas.
+HU-04 | Descripción del criterio debajo de la tabla | Si | Imágenes HU-04 | Acepto HU-04 para el incremento. El personal puede operar con cuentas nominativas y el taller puede identificar quién creó cada cuenta, cuándo y con qué rol inicial. La unicidad del nombre de usuario y el permiso administrativo se aplican desde el backend.
+HU-06 | Descripción del criterio debajo de la tabla | Si | Imágenes HU-06 | Acepto HU-06 para el incremento. El taller puede retirar el acceso de una cuenta, cerrar sus sesiones y acreditar quién tomó la decisión y cuándo, conservando la autoría de las operaciones anteriores.
+HU-07 | Descripción del criterio debajo de la tabla | Si | Imágenes HU-07 | Acepto HU-07 para el incremento. El taller distingue cuándo una reparación está terminada y cuándo el equipo salió físicamente de su custodia. Recepción puede acreditar la entrega, y un reintento recupera el registro original sin duplicar el movimiento.
+HU-08 | Descripción del criterio debajo de la tabla | Si | Imágenes HU-08 | Acepto HU-08 para el incremento. Recepción puede cerrar el servicio de una orden habilitada con un motivo auditable. El equipo permanece bajo custodia del taller y el backend protege la orden frente a cancelaciones fuera del rol o estado permitido.
+P56 [Normal] Criterio de la definición de terminado
+P57 [Normal] Una historia se considera terminada cuando cumple todas las condiciones siguientes (Definición de terminada):
+P58 [Normal] 1. El código está integrado en la rama principal mediante un Pull Request revisado y aprobado por al menos otro desarrollador.
+P59 [Normal] 2. La compilación termina sin errores de sintaxis ni advertencias críticas.
+P60 [Normal] 3. Las pruebas funcionales pasan en el entorno local y las migraciones de PostgreSQL se ejecutan correctamente.
+P61 [Normal] 4. La interfaz está limpia, es responsiva y cumple los criterios de aceptación validados por el Root Dispatcher.
+P62 [Normal] 5. Los criterios de aceptación tienen pruebas reproducibles y evidencia del resultado asociada a la historia.
+P63 [Normal] 6. El backend valida permisos, estados y versiones del presupuesto; las decisiones y los cambios administrativos conservan autor, fecha e historial.
+P64 [Normal] 7. Las pruebas de regresión pasan después de integrar el incremento.
+P65 [Normal] 8. La aplicación funciona en el ambiente de pruebas, con instrucciones de instalación y migración actualizadas y sin defectos críticos de ejecución.
+P66 [Normal] El Root Dispatcher valida las historias en Benchmark & SysOutput. Los Execution Threads mantienen la calidad técnica y el cumplimiento de esta definición.
+P81 [Normal] Imágenes de evidencia
+P82 [Normal] Imágenes HU-02
+P83 [Normal]  [imgs: 1]
+P84 [Normal]  [imgs: 1]
+P97 [Normal] Imágenes HU-05
+P98 [Normal]  [imgs: 1]
+P99 [Normal]  [imgs: 1]
+P113 [Normal] Imágenes HU-04
+P114 [Normal]  [imgs: 1]
+P115 [Normal]  [imgs: 1]
+P121 [Normal] Imágenes HU-06
+P122 [Normal]  [imgs: 1]
+P123 [Normal]  [imgs: 1]
+P124 [Normal]  [imgs: 1]
+P125 [Normal] Imágenes HU-07
+P126 [Normal]  [imgs: 1]
+P127 [Normal]  [imgs: 1]
+P128 [Normal]  [imgs: 1]
+P129 [Normal]  [imgs: 1]
+P130 [Normal] Imágenes HU-08
+P131 [Normal]  [imgs: 1]
+P133 [Normal]  [imgs: 1]
+P134 [Heading 1] 4 Captura Tablero del Clock Cycle 2 (Sprint 2) actualizado
+P135 [Normal] Tras la revisión del Root Dispatcher (Product Owner)
+P136 [Normal] Captura del tablero actualizado con las Historias de Usuario que cumplen la Definición de Terminado
+P137 [Normal]  [imgs: 1]
+P141 [Normal] Captura de la Ready Queue actualizada (Product Backlog) con las historias que cumplen la definición de terminado
+P142 [Normal]  [imgs: 1]
+P143 [Normal]  [imgs: 1]
+P144 [Heading 1] 5 Declaración de uso de IA
+T145 [Normal Table]
+Herramienta de IA | Para qué se usó (código, pruebas o documento) | Integrante que la usó | Quién revisó y validó lo generado
+Gemini | Código | Luis Alberto Hernández Velasco | Héctor Oswaldo Villegas Pérez (Copiloto) / Juan Carlos Uriarte Padilla (Para el Merge) 

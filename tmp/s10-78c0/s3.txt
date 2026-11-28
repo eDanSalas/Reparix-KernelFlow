@@ -1,0 +1,124 @@
+3 151 paragraphs 2 tables 1 sections 21 shapes 21 images SHA256=232444f0c08842563ee8800fa33469682384100480085045305fb8943ea8d2fb
+P0 [Title] REPARIX
+P1 [Title] Artefacto 3. Metodología Ágil KernelFlow
+P2 [Title] Desarrollo Clock Cycle 1
+T4 [Table Grid]
+Nombre del Proyecto | Reparix (Sistema de Seguimiento de Reparaciones)
+Versión del documento | 1.0
+Fecha | 19/11/2026
+Root Dispatcher | Diego Adriel Segura Ramírez
+Interrupt Daemon | Eric Daniel Salas Martínez
+Execution Threads | Luis Alberto Hernández Velasco; / Juan Carlos Uriarte Padillas; / Héctor Oswaldo Villegas Pérez
+P6 [Normal] Reparix (Sistema de Seguimiento de Reparaciones)
+P21 [Heading 1] 1 Registro del Daily
+T22 [Normal Table]
+Integrante | Rol | ¿Qué avancé hacia el Objetivo? | ¿Qué haré hoy? | ¿Qué me bloquea?
+Diego Adriel Segura | Root Dispatcher | Actualizar el Ready Queue, indicando un avance para el proyecto. | Actualizar el Ready Queue con respecto a lo que se desarrolle | No hubo ningún bloqueo
+Eric Daniel Salas | Interrupt Daemon | Fomentar y dirigir la metodología para que el equipo trabaje de manera ágil y podamos entregar un proyecto de calidad. | Dirigir la Daily, registrar bloqueos y dar seguimiento (y apoyo) a los Execution Threads para resolverlos y sacar lo esperado. | Hubo un bloqueo en la forma de comunicar consejos en las instrucciones sobre como hacer los commits al repositorio.
+Luis Alberto Hernández | Execution Threads | El código que será usado en el proyecto, siguiendo buenas prácticas. | Desarrollar el código de las pruebas que me corresponden y trabajar con mi pareja en el ciclo; agilizando la codificación con Gemini. | En la herramienta de git, puse los comandos en pasos equivocados y no pude subir un cambio mío.
+Juan Carlos Uriarte | Execution Threads | Garantizar que sea de calidad y que cumpla el código que se desarrolló. | Revisar la lógica y lo que haga mi pareja en el código, siendo el coautor de las pruebas. / Dado a que no tengo aun el proyecto por problemas de mi equipo, seré el copiloto en las pruebas que desarrollen mis compañeros. | Aun no es posible ejecutar el proyecto en mi equipo, lo que me impide ser conductor en este momento.
+Héctor Oswaldo Villegas | Execution Threads | El código que será usado en el proyecto, siguiendo buenas prácticas. | Desarrollar el código de las pruebas que me corresponden y trabajar con mi pareja en el ciclo; agilizando la codificación con Gemini. | Un error en los mensajes del commit, puse que las pruebas eran como si estuviera desarrollando Historias de Usuario que no corresponden a la actual.
+Gemini | Execution Threads | Desarrollar el código del proyecto | Desarrollar el código | Ningún bloqueo.
+P32 [Heading 1] 2 Seguimiento de Bloqueos
+P33 [Normal] Bloqueos
+P34 [Normal] Bloqueos del día 18 de noviembre del 2026
+P35 [Normal] Bloqueo Técnico (Diego Adriel Segura Ramírez): la herramienta de gestión no me permitía administrar adecuadamente los integrantes del equipo.
+P36 [Normal] Estado: Resuelto; quedó solucionado, ya es posible administrar a todos los integrantes del equipo para asignarles tareas del Ready Queue.
+P37 [Normal] Bloqueo en Daily (Eric Daniel Salas Martínez): surgió un breve bloqueo con respecto al entendimiento y forma de trabajar el día de hoy, específicamente en la explicación y acuerdos para el trabajo.
+P38 [Normal] Estado: Resuelto; quedó solucionado a través de explicaciones más claras y adaptándome a la manera de pensar de cada Execution Thread.
+P39 [Normal] Bloqueos Técnicos (Héctor Oswaldo Villegas Pérez): surgió un bloqueo al momento de intentar rearrancar el proyecto junto a las pruebas en rojo, obteniendo errores que no tengo disponible la base de datos.
+P40 [Normal] Estado: Resuelto; quedó solucionado, ya es posible arrancar el proyecto y ejecutarlo sin problemas.
+P41 [Normal] Bloqueos Técnicos (Luis Alberto Hernandez Velasco): surgió un bloqueo al momento de intentar rearrancar el proyecto junto a las pruebas en rojo, obteniendo errores en el entorno (.env).
+P42 [Normal] Estado: Resuelto; quedó solucionado, ya es posible arrancar el proyecto y ejecutarlo sin problemas.
+P43 [Normal] Bloqueos Técnicos (Juan Carlos Uriarte Padilla): surgió un bloqueo al momento de reinstalar el proyecto desde el repositorio.
+P44 [Normal] Estado: Pendiente; aun no es posible la ejecución en el equipo.
+P45 [Normal] Bloqueos del día 19 de noviembre del 2026
+P46 [Normal] Bloqueo Técnico (Luis Alberto Hernández Velasco): cuando hice una prueba que me tocaba desarrollar, confundí los pasos en el git para subirlo al repositorio.
+P47 [Normal] Acuerdos
+P48 [Normal] Acuerdos del día 18 de noviembre del 2026
+P49 [Normal] Buscar soluciones y alternativas para errores en las herramientas de gestión para evitar que algún integrante quedé fuera del proyecto, así como una mejora comunicativa y una dicción más clara para que todo quede claro dentro del rango de tiempo de la daily.
+P50 [Normal] Responsables: Diego Adriel Segura Ramírez y Eric Daniel Salas Martínez
+P51 [Normal] Tener instaladas las tecnologías necesarias, y tener listo todo para arrancar el proyecto en futuros trabajos/incrementos para evitar los percances que se dieron en esta primera sesión.
+P52 [Normal] Responsables: Luis Alberto Hernández Velasco, Juan Carlos Uriarte Padilla, Héctor Oswaldo Villegas Pérez.
+P53 [Normal] Fueron adecuados, pues ayudaron a comprometer al equipo, así como a resolver los bloqueos del día 18 de noviembre del 2026.
+P54 [Normal] Acuerdos del día 19 de noviembre del 2026
+P55 [Normal] Cuando vaya a subir cambios al repositorio, recordaré la estructura: ADD-COMMIT-PUSH, y en caso de confundir el orden indicaremos al Scrum Master y solucionaremos a través de REVERSE, para ser ágiles y no perder tiempo en inconvenientes como este.
+P56 [Normal] ADD-COMMIT-PUSH: primero agrego los cambios, después hago el commit con su mensaje y por último subo mis cambios al repositorio.
+P57 [Normal] REVERSE: comandos para limpiar el commit y poder hacer todo desde cero.
+P58 [Normal] Responsables: Eric Daniel Salas Martínez, Luis Alberto Hernández Velasco, Juan Carlos Uriarte Padilla, Héctor Oswaldo Villegas Pérez.
+P59 [Normal] Cuando vaya a hacer los mensajes del commit para el repositorio, recordaré la historia de usuario que estamos trabajando y el número de prueba (o nombre de prueba) que corresponde, para evitar confusiones y errores en revisiones, por ejemplo: “No haré commit con mensajes: HU-03
+P60 [Normal] Responsables: Luis Alberto Hernández Velasco, Juan Carlos Uriarte Padilla, Héctor Oswaldo Villegas Pérez.
+P61 [Normal] Revisaré y verificaré porque mi equipo no puede ejecutar el proyecto para traerlo listo y preparado para ayudar en la rotación de programación en parejas; mientras tanto, seré el copiloto de cada una de las pruebas, rotando de pareja en cada ciclo (Luis y Oswaldo) para cada desarrollo.
+P62 [Normal] Responsable: Juan Carlos Uriarte Padilla.
+P63 [Normal] 3 Captura de pruebas en verde
+P64 [Normal]  [imgs: 1]
+P65 [Normal]  [imgs: 1]
+P66 [Normal]  [imgs: 1]
+P67 [Normal]  [imgs: 1]
+P68 [Normal]  [imgs: 1]
+P69 [Normal]  [imgs: 1]
+P70 [Normal]  [imgs: 1]
+P71 [Normal]  [imgs: 1]
+P72 [Normal]  [imgs: 1]
+P73 [Heading 1] 4 Captura del commit que hace pasar cada prueba
+P74 [Normal] Héctor Oswaldo Villegas Pérez – Verifica Historia de Usuario 1
+P75 [Normal]  [imgs: 2]
+P76 [Normal] Luis Alberto Hernández Velasco – Verifica Historia de Usuario 1
+P77 [Normal]  [imgs: 2]
+P78 [Normal] Héctor Oswaldo Villegas Pérez – Verifica Historia de Usuario 1
+P79 [Normal]  [imgs: 2]
+P80 [Normal] Luis Alberto Hernández Velasco – Verifica Historia de Usuario 1
+P81 [Normal]  [imgs: 2]
+P82 [Normal] Héctor Oswaldo Villegas Pérez – Verifica Historia de Usuario 1
+P83 [Normal]  [imgs: 2]
+P84 [Normal] Luis Alberto Hernández Velasco – Verifica Historia de Usuario 1
+P85 [Normal]  [imgs: 2]
+P86 [Normal] Héctor Oswaldo Villegas Pérez – Verifica Historia de Usuario 1
+P87 [Normal]  [imgs: 2]
+P88 [Normal] Luis Alberto Hernández Velasco – Verifica Historia de Usuario 1
+P89 [Normal]  [imgs: 2]
+P90 [Normal] Héctor Oswaldo Villegas Pérez – Verifica Historia de Usuario 1
+P91 [Normal]  [imgs: 2]
+P92 [Heading 1] 5 Refactorización y Rotación
+P93 [Normal] Prueba 1
+P94 [Normal] ¿Qué mejoró del Código? No fue necesario mejorar nada, pues es el primer código.
+P95 [Normal] Conductor: Héctor Oswaldo Villegas Pérez
+P96 [Normal] Copiloto: Juan Carlos Uriarte Padilla
+P98 [Normal] Prueba 2
+P99 [Normal] ¿Qué mejoró del Código? No fue necesario refactorizar el código.
+P100 [Normal] Conductor: Luis Alberto Hernández Velasco
+P101 [Normal] Copiloto: Juan Carlos Uriarte Padilla
+P105 [Normal] Prueba 3
+P106 [Normal] ¿Qué mejoró del Código? No fue necesario refactorizar el código
+P107 [Normal] Conductor: Héctor Oswaldo Villegas Pérez
+P108 [Normal] Copiloto: Juan Carlos Uriarte Padilla
+P110 [Normal] Prueba 4
+P111 [Normal] ¿Qué mejoró del Código? No fue necesario refactorizar el código.
+P112 [Normal] Conductor: Luis Alberto Hernández Velasco
+P113 [Normal] Copiloto: Juan Carlos Uriarte Padilla
+P115 [Normal] Prueba 5
+P116 [Normal] ¿Qué mejoró del Código? No fue necesario refactorizar el código.
+P117 [Normal] Conductor: Héctor Oswaldo Villegas Pérez
+P118 [Normal] Copiloto: Juan Carlos Uriarte Padilla
+P121 [Normal] Prueba 6
+P122 [Normal] ¿Qué mejoró del Código? Se refactorizó el helper crearColaboradores en los archivos de prueba para comprobar explícitamente si las propiedades (tienePermiso, orden, presupuestoVigente) están presentes en opciones usando el operador in en lugar de valores por defecto en la desestructuración. Esto evita que pasar explícitamente { presupuestoVigente: undefined } active el valor por defecto crearPresupuestoVigente(), permitiendo que la prueba HU01-U06 ejercite correctamente la ausencia de presupuesto tanto para null como para undefined.
+P123 [Normal] Conductor: Luis Alberto Hernández Velasco
+P124 [Normal] Copiloto: Juan Carlos Uriarte Padilla
+P126 [Normal] Prueba 7
+P127 [Normal] ¿Qué mejoró del Código? No fue necesario refactorizar el código.
+P128 [Normal] Conductor: Héctor Oswaldo Villegas Pérez
+P129 [Normal] Copiloto: Juan Carlos Uriarte Padilla
+P131 [Normal] Prueba 8
+P132 [Normal] ¿Qué mejoró del Código? No fue necesario refactorizar el código.
+P133 [Normal] Conductor: Luis Alberto Hernández Velasco
+P134 [Normal] Copiloto: Juan Carlos Uriarte Padilla
+P136 [Normal] Prueba 9
+P137 [Normal] ¿Qué mejoró del Código? No fue necesario refactorizar el código.
+P138 [Normal] Conductor: Héctor Oswaldo Villegas Pérez
+P139 [Normal] Copiloto: Luis Alberto Hernández Velasco
+P140 [Heading 1] 6 Captura del Tablero Actualizado
+P141 [Normal] Tablero con las actividades en curso (desarrollo TDD) para la Historia de Usuario 1 y sus actividades.
+P142 [Normal]  [imgs: 1]
+P143 [Normal]  [imgs: 1]
+P151 [Normal] Product Backlog Actualizado (únicamente cambios en lo que se comenzó a desarrollar)
+P152 [Normal]  [imgs: 1]

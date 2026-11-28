@@ -1,0 +1,246 @@
+6 242 paragraphs 13 tables 1 sections 27 shapes 27 images SHA256=7f6a800cbab93706e72bd3a05f473350e82640518fa5abe2cb59a2d22eeb8680
+P0 [Title] REPARIX
+P1 [Title] Artefacto 6. Metodología Ágil KernelFlow
+T3 [Table Grid]
+Nombre del Proyecto | Reparix (Sistema de Seguimiento de Reparaciones)
+Versión del documento | 1.0
+Fecha | 24/11/2026
+Root Dispatcher | Diego Adriel Segura Ramírez
+Interrupt Daemon | Eric Daniel Salas Martínez
+Execution Threads | Luis Alberto Hernández Velasco; / Juan Carlos Uriarte Padillas; / Héctor Oswaldo Villegas Pérez
+P5 [Normal] Reparix (Sistema de Seguimiento de Reparaciones)
+P20 [Heading 1] 1 Registro del Daily
+P21 [Normal] Fecha: 24 de noviembre del 2026
+T22 [Normal Table]
+Integrante | Rol | ¿Qué avancé hacia el Objetivo? | ¿Qué haré hoy? | ¿Qué me bloquea?
+Diego Adriel Segura | Root Dispatcher | No asistió |  | 
+Eric Daniel Salas | Interrupt Daemon | Ayudar con la metodología para generar entregables de mayor calidad. | Dirigir la Daily, registrar bloqueos y dar seguimiento (y apoyo) a los Execution Threads para resolverlos y sacar lo esperado. | Un integrante llegó tarde y otro falto.
+Luis Alberto Hernández | Execution Threads | Seguir con el desarrollo para tener entregas de manera constante. | Desarrollar las pruebas de las historias seleccionadas para el día de hoy, empezando con las pruebas en rojo y rotar con mi compañero según el ciclo para revisar la lógica de las pruebas que el desarrolle. / Debido a que tenemos pendientes historias del Clock Cycle anterior, me comprometo a desarrollar más pruebas para lograr ponernos al corriente y entregar lo acordado en tiempo y forma. | No hubo ningún bloqueo
+Juan Carlos Uriarte | Execution Threads | Seguir con el desarrollo para tener entregas de manera constante. | Desarrollar las pruebas de las historias seleccionadas para el día de hoy, empezando con las pruebas en rojo y rotar con mi compañero según el ciclo para revisar la lógica de las pruebas que el desarrolle. / Debido a que tenemos pendientes historias del Clock Cycle anterior, me comprometo a desarrollar más pruebas para lograr ponernos al corriente y entregar lo acordado en tiempo y forma. | No hubo ningún bloqueo
+Héctor Oswaldo Villegas | Execution Threads | Seguir con el desarrollo para tener entregas de manera constante. | Desarrollar las pruebas de las historias seleccionadas para el día de hoy, empezando con las pruebas en rojo y rotar con mi compañero según el ciclo para revisar la lógica de las pruebas que el desarrolle. / Debido a que tenemos pendientes historias del Clock Cycle anterior, me comprometo a desarrollar más pruebas para lograr ponernos al corriente y entregar lo acordado en tiempo y forma. | No hubo ningún bloqueo
+P24 [Normal] Bloqueos
+P25 [Normal] Que los integrantes no asistan o lleguen tarde, provoca que en un inicio se asigne una mayor carga de trabajo a los que si asistieron, además de alterar parte de la planificación que llevaba como Interrupt Demon (Scrum Master).
+P26 [Normal] Responsable: Eric Daniel Salas Martínez
+P27 [Normal] Acuerdos
+P28 [Normal] Tener un plan extra para que cuando falten o lleguen tarde algunos integrantes, se pueda usar ese nuevo plan y poder cumplir con la metodología y que se lleve un desarrollo correcto.
+P29 [Normal] Responsable: Eric Daniel Salas Martínez
+P31 [Normal] Avance de las acciones de la Retrospective
+P32 [Normal] Debido al atraso, se quedó como cambio: “Atender primero las historias pendientes y revisar el avance y los bloqueos en cada reunión diaria para ajustar el plan a tiempo”.
+P33 [Normal] La acción que se está llevando a cabo es priorizarlos y mejorar la explicación y el detalle de estas para que los Execution Threads (Desarrolladores) puedan desarrollarlas de una manera más ágil, así como también un entendimiento hablado durante la daily, a que esta acción no implica que el día de hoy no se vayan a atender historias de usuario del Clock Cycle vigente, por tanto, se harán de manera prioritaria las que quedaron pendientes pero también se avanzará con historias de usuario correspondientes al vigente Clock Cycle 2.
+P34 [Normal] Responsables: Diego Adriel Segura Ramírez, Eric Daniel Salas Martínez (en llevar la metodología sobre las historias para agilizar su desarrollo y hacer entregas de calidad), Luis Alberto Hernández Velasco, Juan Carlos Uriarte Padilla, Héctor Oswaldo Villegas Pérez (los tres como Execution Threads encargados del desarrollo)
+P35 [Normal] Otro cambio indicado en la retrospective fue: “Incorporar a las pruebas una verificación de que los folios nuevos tengan menos caracteres, esencialmente RPX-NO, donde número es el número del folio. Haciéndolo que los folios tengan 3 caracteres inicialmente, facilitando su consulta.”
+P36 [Normal] La acción se llevo acabo haciendo que el folio ahora sea más pequeño y además se hizo una precisión en donde dice “3 caracteres inicialmente”, se inician con 3 caracteres “RPX” y después se pone un guion seguido del número, lo que hace sea en un inicio de 5 caracteres, que van incrementando conforme a las ordenes registradas, por ejemplo, se inicia con RPX-1 y luego con el tiempo va a llegar a crecer a RPX-10 hasta RPX-100
+P37 [Normal] Responsables: Luis Alberto Hernández Velasco, Juan Carlos Uriarte Padilla, Héctor Oswaldo Villegas Pérez
+P38 [Heading 1] 2 Tarjetas CRC de las historias del Clock Cycle 2 (Sprint 2)
+P39 [Normal] Las primeras 4 tarjetas CRC corresponden al Clock Cycle 1, ahora se reutiliza el flujo de aceptación para registrar el rechazo y concentra en HU-05 las validaciones de acceso que comparten el alta y la desactivación de usuarios, para agilizar y eficientar su desarrollo, pues estas historias son prioritarias en el desarrollo del Clock Cycle 2, ya que, requerimos ponernos al corriente con respecto a los tiempos de desarrollo. El resto, correspondiente enteramente a historias que siempre estuvieron destinadas al Clock Cycle 2.
+P40 [Heading 1] HU-02 Registrar rechazo del presupuesto
+T41 [Normal Table]
+Clase: RegistroRechazoPresupuesto | Clase: RegistroRechazoPresupuesto
+Responsabilidades (qué hace) | Colaboradores (con quién)
+•  Reutilizar el registro de HU-01 para validar la orden, el presupuesto vigente comunicado, el canal, la evidencia y el responsable. Comprobar el permiso de recepción para registrar el rechazo. / •  Guardar el rechazo asociado a la orden y a esa versión. Registrar fecha, hora y autor en la misma transacción. / •  Aplicar la regla de HU-03 al intentar pasar a «En reparación». La transición requiere una aceptación del presupuesto vigente. | ControlAcceso / Comprueba el permiso de recepción para registrar el rechazo. / RegistroDecisionPresupuesto / Comparte la validación y el guardado de aceptación y rechazo mediante el flujo de HU-01. / OrdenReparacion / Aplica la regla de transición a reparación de HU-03. / Historial / Conserva fecha, hora y autor del rechazo.
+P42 [Heading 1] HU-05 Gestionar roles y permisos
+T43 [Normal Table]
+Clase: GestorRolesPermisos | Clase: GestorRolesPermisos
+Responsabilidades (qué hace) | Colaboradores (con quién)
+•  Centralizar en ControlAcceso la autorización de la API para asignar o modificar roles y permisos. Aplicar la misma comprobación a las solicitudes directas. / •  Reutilizar el catálogo de roles y permisos para los cambios y para el alta de HU-04. Rechazar cambios fuera del alcance del administrador, incluidos los intentos de elevar los propios privilegios. / •  Guardar la asignación y su historial en una sola transacción. Aplicar los permisos vigentes en cada solicitud protegida. | ControlAcceso / Aplica una sola comprobación de permisos a las operaciones protegidas de la API. / Rol / Proporciona los roles permitidos para las altas y los cambios de cuenta. / Permiso / Define las operaciones autorizadas y los permisos que el administrador puede asignar. / RepositorioUsuarios / Guarda las asignaciones en la cuenta interna existente. / Historial / Registra quién realizó el cambio y cuándo.
+P44 [Heading 1] HU-04 Registrar usuarios internos
+T45 [Normal Table]
+Clase: RegistroUsuariosInternos | Clase: RegistroUsuariosInternos
+Responsabilidades (qué hace) | Colaboradores (con quién)
+•  Reutilizar la autorización administrativa y los roles permitidos de HU-05. Validar los datos obligatorios de la cuenta en el servidor. / •  Crear la cuenta con su rol en una sola operación. Usar la restricción de unicidad en la base de datos y devolver un error si el identificador ya existe, incluso en altas simultáneas. | ControlAcceso / Aplica la comprobación administrativa compartida con HU-05. / Rol / Valida el rol elegido con el mismo catálogo de HU-05. / RepositorioUsuarios / Registra la cuenta y su rol y devuelve el conflicto por identificador duplicado.
+P46 [Heading 1] HU-06 Desactivar usuarios internos
+T47 [Normal Table]
+Clase: GestorDesactivacionUsuarios | Clase: GestorDesactivacionUsuarios
+Responsabilidades (qué hace) | Colaboradores (con quién)
+•  Reutilizar la autorización administrativa de HU-05 para desactivar la cuenta existente. / •  Guardar el estado desactivado y registrar fecha, hora y autor en una sola transacción. Conservar el identificador de la cuenta en los registros históricos. / •  Centralizar en ControlAcceso la comprobación del estado vigente de la cuenta al iniciar sesión y en cada solicitud protegida, incluidas las sesiones ya iniciadas. | ControlAcceso / Aplica la autorización de HU-05 y rechaza cuentas desactivadas. / GestorSesiones / Usa ControlAcceso para impedir nuevos inicios de sesión y el uso posterior de sesiones activas. / RepositorioUsuarios / Guarda la baja lógica y proporciona el estado vigente de la cuenta. / Historial / Registra la desactivación y conserva la autoría previa.
+P49 [Heading 1] HU-07 Confirmar entrega física
+T50 [Normal Table]
+Clase: RegistroEntregaFisica | Clase: RegistroEntregaFisica
+Responsabilidades (qué hace) | Colaboradores (con quién)
+•  Verificar que el personal de recepción tiene permiso para confirmar la entrega. / •  Permitir la entrega únicamente si la orden está en Listo para recoger. Rechazarla durante diagnóstico o reparación. / •  Registrar el receptor, la evidencia, la fecha y hora de la entrega y el usuario responsable. / •  Cambiar la orden a Entregado y guardar el movimiento en el historial en la misma operación. / •  Si se reintenta una entrega ya confirmada, conservar el registro original y su único movimiento. | ControlAcceso / Comprueba el permiso de recepción e identifica al responsable. / OrdenReparacion / Valida el estado de origen y aplica la transición a Entregado. / EntregaFisica / Conserva los datos que acreditan la salida del equipo. / RepositorioEntregas / Identifica la entrega previa e impide duplicarla. / Historial / Guarda el movimiento que confirma la salida física.
+P51 [Heading 1] HU-08 Registrar cancelación
+T52 [Normal Table]
+Clase: RegistroCancelacionOrden | Clase: RegistroCancelacionOrden
+Responsabilidades (qué hace) | Colaboradores (con quién)
+•  Verificar que el personal de recepción está autorizado para cancelar la orden. / •  Comprobar que el estado actual permite la cancelación y exigir un motivo no vacío. / •  Cambiar la orden a Cancelada y registrar el motivo, la fecha y hora, el responsable y el cambio de estado en el historial. / •  Conservar la situación de custodia del equipo y el avance de la reparación al cancelar el servicio. / •  Rechazar la solicitud por falta de permiso, motivo o estado compatible, sin modificar los datos. | ControlAcceso / Verifica el permiso para cancelar e identifica al responsable. / OrdenReparacion / Valida la transición y conserva el estado administrativo de la orden. / CancelacionOrden / Documenta el motivo, el momento y la autoría de la cancelación. / Historial / Conserva el motivo y la transición registrada.
+P53 [Heading 1] HU-09 Registrar devolución física
+T54 [Normal Table]
+Clase: RegistroDevolucionFisica | Clase: RegistroDevolucionFisica
+Responsabilidades (qué hace) | Colaboradores (con quién)
+•  Verificar que el personal de recepción puede registrar la devolución. / •  Confirmar la devolución solo si el servicio está cancelado o el presupuesto fue rechazado. Si no se cumple ninguna condición, conservar el estado. / •  Registrar el receptor, la evidencia, la fecha y hora de la devolución y el usuario responsable. / •  Cambiar la orden a Devuelto y guardar el movimiento en el historial en la misma operación. / •  Reconocer un segundo envío de la misma devolución y conservar el registro original y su movimiento. | ControlAcceso / Identifica al responsable y comprueba el permiso de recepción. / OrdenReparacion / Informa la cancelación del servicio y aplica la transición a Devuelto. / DecisionPresupuesto / Acredita el rechazo del presupuesto asociado a la orden. / DevolucionFisica / Conserva la evidencia de devolución y permite reconocer un reintento. / Historial / Registra una sola vez la devolución física.
+P55 [Heading 1] HU-10 Acceder al seguimiento propio
+T56 [Normal Table]
+Clase: ControlAccesoSeguimiento | Clase: ControlAccesoSeguimiento
+Responsabilidades (qué hace) | Colaboradores (con quién)
+•  Verificar que la credencial del cliente es válida y se encuentra vigente. / •  Obtener la identidad del cliente a partir de la credencial validada. / •  Limitar la consulta a las órdenes asociadas con esa identidad. / •  Comprobar la pertenencia de la orden en cada consulta por folio. / •  Denegar el acceso con credenciales inválidas o vencidas y ante órdenes ajenas, sin revelar su existencia ni su contenido. | CredencialCliente / Aporta los datos necesarios para validar la credencial y su vigencia. / Cliente / Proporciona la identidad vinculada a la credencial validada. / RepositorioOrdenes / Busca las órdenes por cliente y limita la consulta por folio a su titular. / ApiSeguimiento / Aplica el control de acceso y comunica la denegación sin exponer datos.
+P57 [Heading 1] HU-11 Consultar avance de reparación
+T58 [Normal Table]
+Clase: ConsultaAvanceReparacion | Clase: ConsultaAvanceReparacion
+Responsabilidades (qué hace) | Colaboradores (con quién)
+•  Verificar que el cliente tiene acceso a la orden solicitada. / •  Consultar el estado, la última actualización y el resumen autorizado desde los datos persistidos. / •  Devolver esos tres campos para que el cliente pueda consultar el avance. / •  Ejecutar la consulta en modo de lectura, sin modificar el estado ni los registros operativos. / •  Comunicar las fallas de servicio y evitar que se muestren datos antiguos como actuales. | ControlAccesoSeguimiento / Verifica que la orden pertenece al cliente autenticado. / RepositorioOrdenes / Recupera los datos persistidos de la orden mediante una lectura. / FiltroDatosSeguimiento / Limita la respuesta a los campos autorizados para el cliente. / ApiSeguimiento / Devuelve el avance o informa la falla de consulta.
+P59 [Heading 1] HU-12 Proteger información interna
+T60 [Normal Table]
+Clase: FiltroDatosSeguimiento | Clase: FiltroDatosSeguimiento
+Responsabilidades (qué hace) | Colaboradores (con quién)
+•  Comprobar la autorización de la identidad para consultar la orden solicitada. / •  Seleccionar únicamente los campos permitidos para esa identidad y esa orden. / •  Excluir las notas internas y los datos ajenos al construir la respuesta de la API. / •  Proporcionar a la interfaz solo los campos incluidos en la respuesta autorizada. / •  Denegar una consulta directa por folio de una orden ajena sin exponer su contenido. | ControlAccesoSeguimiento / Autoriza la consulta para la identidad y la orden solicitadas. / PoliticaDatosSeguimiento / Define los campos que se pueden mostrar al cliente. / OrdenReparacion / Proporciona los datos persistidos de la orden al filtro. / ApiSeguimiento / Devuelve únicamente los campos filtrados a la interfaz.
+P62 [Heading 1] 3 Captura de cada prueba en rojo
+P63 [Normal] En cada captura se muestra que falló la prueba (por falta de código) y el mensaje de error con la prueba correspondiente es apreciable en las imágenes.
+P64 [Normal] Prueba 1 (HU02-01)
+P65 [Normal]  [imgs: 1]
+P72 [Normal] Prueba 2 (HU02-02)
+P73 [Normal]  [imgs: 1]
+P74 [Normal] Prueba 3 (HU02-03)
+P75 [Normal]  [imgs: 1]
+P76 [Normal] Prueba 4 (HU02-04)
+P77 [Normal]  [imgs: 1]
+P78 [Normal] Prueba 5 (HU05-01)
+P79 [Normal]  [imgs: 1]
+P81 [Normal] Prueba 6 (HU05-02)
+P82 [Normal]  [imgs: 1]
+P83 [Normal] Prueba 7 (HU05-03)
+P84 [Normal]  [imgs: 1]
+P85 [Normal] Prueba 8 (HU05-04)
+P86 [Normal]  [imgs: 1]
+P87 [Normal] Prueba 9 (HU04-01)
+P88 [Normal]  [imgs: 1]
+P89 [Normal] Prueba 10 (HU04-02)
+P90 [Normal]  [imgs: 1]
+P91 [Normal] Prueba 11 (HU04-03)
+P92 [Normal]  [imgs: 1]
+P93 [Normal] Prueba 12 (HU04-04)
+P94 [Normal]  [imgs: 1]
+P104 [Normal] Prueba 13 (HU06-1)
+P105 [Normal]  [imgs: 1]
+P106 [Normal] Prueba 14 (HU06-2)
+P107 [Normal]  [imgs: 1]
+P108 [Normal] Prueba 15 (HU06-3)
+P109 [Normal]  [imgs: 1]
+P119 [Normal] Prueba 16 (HU06-4)
+P120 [Normal]  [imgs: 1]
+P121 [Normal] Prueba 17 (HU07-1)
+P122 [Normal]  [imgs: 1]
+P123 [Normal] Prueba 18 (HU07-2)
+P124 [Normal]  [imgs: 1]
+P125 [Normal] Prueba 19 (HU07-3)
+P126 [Normal]  [imgs: 1]
+P128 [Normal] Prueba 20 (HU07-4)
+P129 [Normal]  [imgs: 1]
+P130 [Normal] Prueba 21 (HU08-1)
+P131 [Normal]  [imgs: 1]
+P132 [Normal] Prueba 22 (HU08-2)
+P133 [Normal]  [imgs: 1]
+P143 [Normal] Prueba 23 (HU08-3)
+P144 [Normal]  [imgs: 1]
+P145 [Normal] Prueba 24 (HU08-4)
+P146 [Normal]  [imgs: 1]
+P147 [Heading 1] 4 Autor de cada prueba e historia que verifica
+P148 [Normal] Prueba 1 (HU02-01)
+P149 [Normal] Autor: Héctor Oswaldo Villegas Pérez
+P150 [Normal] Copiloto: Luis Alberto Hernández Velasco
+P151 [Normal] Historia que verifica: Historia de Usuario 2 (HU-02)
+P152 [Normal] Prueba 2 (HU02-02)
+P153 [Normal] Autor: Luis Alberto Hernández Velasco
+P154 [Normal] Copiloto: Héctor Oswaldo Villegas Pérez
+P155 [Normal] Historia que verifica: Historia de Usuario 2 (HU-02)
+P156 [Normal] Prueba 3 (HU02-03)
+P157 [Normal] Autor: Héctor Oswaldo Villegas Pérez
+P158 [Normal] Copiloto: Luis Alberto Hernández Velasco
+P159 [Normal] Historia que verifica: Historia de Usuario 2 (HU-02)
+P160 [Normal] Prueba 4 (HU02-04)
+P161 [Normal] Autor: Luis Alberto Hernández Velasco
+P162 [Normal] Copiloto: Héctor Oswaldo Villegas Pérez
+P163 [Normal] Historia que verifica: Historia de Usuario 2 (HU-02)
+P164 [Normal] Prueba 5 (HU05-01)
+P165 [Normal] Autor: Héctor Oswaldo Villegas Pérez
+P166 [Normal] Copiloto: Luis Alberto Hernández Velasco
+P167 [Normal] Historia que verifica: Historia de Usuario 5 (HU-05)
+P168 [Normal] Prueba 6 (HU05-02)
+P169 [Normal] Autor: Luis Alberto Hernández Velasco
+P170 [Normal] Copiloto: Héctor Oswaldo Villegas Pérez
+P171 [Normal] Historia que verifica: Historia de Usuario 5 (HU-05)
+P172 [Normal] Prueba 7 (HU05-03)
+P173 [Normal] Autor: Héctor Oswaldo Villegas Pérez
+P174 [Normal] Copiloto: Luis Alberto Hernández Velasco
+P175 [Normal] Historia que verifica: Historia de Usuario 5 (HU-05)
+P176 [Normal] Prueba 8 (HU05-04)
+P177 [Normal] Autor: Luis Alberto Hernández Velasco
+P178 [Normal] Copiloto: Héctor Oswaldo Villegas Pérez
+P179 [Normal] Historia que verifica: Historia de Usuario 5 (HU-05)
+P180 [Normal] Prueba 9 (HU04-01)
+P181 [Normal] Autor: Luis Alberto Hernández Velasco
+P182 [Normal] Copiloto: Juan Carlos Uriarte Padillla
+P183 [Normal] Historia que verifica: Historia de Usuario 4 (HU-04)
+P184 [Normal] Prueba 10 (HU04-02)
+P185 [Normal] Autor: Juan Carlos Uriarte Padilla
+P186 [Normal] Copiloto: Luis Alberto Hernández Velasco
+P187 [Normal] Historia que verifica: Historia de Usuario 4 (HU-04)
+P188 [Normal] Prueba 11 (HU04-03)
+P189 [Normal] Autor: Luis Alberto Hernández Velasco
+P190 [Normal] Copiloto: Juan Carlos Uriarte Padilla
+P191 [Normal] Historia que verifica: Historia de Usuario 4 (HU-04)
+P192 [Normal] Prueba 12 (HU04-04)
+P193 [Normal] Autor: Juan Carlos Uriarte Padilla
+P194 [Normal] Copiloto: Luis Alberto Hernández Velasco
+P195 [Normal] Historia que verifica: Historia de Usuario 4 (HU-04)
+P196 [Normal] Prueba 13 (HU06-01)
+P197 [Normal] Autor: Héctor Oswaldo Villegas Pérez
+P198 [Normal] Copiloto: Juan Carlos Uriarte Padillla
+P199 [Normal] Historia que verifica: Historia de Usuario 6 (HU-06)
+P200 [Normal] Prueba 14 (HU06-02)
+P201 [Normal] Autor: Juan Carlos Uriarte Padilla
+P202 [Normal] Copiloto: Héctor Oswaldo Villegas Pérez
+P203 [Normal] Historia que verifica: Historia de Usuario 6 (HU-06)
+P204 [Normal] Prueba 15 (HU06-03)
+P205 [Normal] Autor: Héctor Oswaldo Villegas Pérez
+P206 [Normal] Copiloto: Juan Carlos Uriarte Padilla
+P207 [Normal] Historia que verifica: Historia de Usuario 6 (HU-06)
+P208 [Normal] Prueba 16 (HU06-04)
+P209 [Normal] Autor: Juan Carlos Uriarte Padilla
+P210 [Normal] Copiloto: Héctor Oswaldo Villegas Pérez
+P211 [Normal] Historia que verifica: Historia de Usuario 6 (HU-06)
+P212 [Normal] Prueba 17 (HU07-01)
+P213 [Normal] Autor: Luis Alberto Hernández Velasco
+P214 [Normal] Copiloto: Héctor Oswaldo Villegas Pérez
+P215 [Normal] Historia que verifica: Historia de Usuario 7 (HU-07)
+P216 [Normal] Prueba 18 (HU07-02)
+P217 [Normal] Autor: Héctor Oswaldo Villegas Pérez
+P218 [Normal] Copiloto: Luis Alberto Hernández Velasco
+P219 [Normal] Historia que verifica: Historia de Usuario 7 (HU-07)
+P220 [Normal] Prueba 19 (HU07-03)
+P221 [Normal] Autor: Luis Alberto Hernández Velasco
+P222 [Normal] Copiloto: Héctor Oswaldo Villegas Pérez
+P223 [Normal] Historia que verifica: Historia de Usuario 7 (HU-07)
+P224 [Normal] Prueba 20 (HU07-04)
+P225 [Normal] Autor: Héctor Oswaldo Villegas Pérez
+P226 [Normal] Copiloto: Luis Alberto Hernández Velasco
+P227 [Normal] Historia que verifica: Historia de Usuario 7 (HU-07)
+P228 [Normal] Prueba 21 (HU08-01)
+P229 [Normal] Autor: Luis Alberto Hernández Velasco
+P230 [Normal] Copiloto: Juan Carlos Uriarte Padilla
+P231 [Normal] Historia que verifica: Historia de Usuario 8 (HU-08)
+P232 [Normal] Prueba 22 (HU08-02)
+P233 [Normal] Autor: Juan Carlos Uriarte Padilla
+P234 [Normal] Copiloto: Luis Alberto Hernández Velasco
+P235 [Normal] Historia que verifica: Historia de Usuario 8 (HU-08)
+P236 [Normal] Prueba 23 (HU08-03)
+P237 [Normal] Autor: Luis Alberto Hernández Velasco
+P238 [Normal] Copiloto: Juan Carlos Uriarte Padilla
+P239 [Normal] Historia que verifica: Historia de Usuario 8 (HU-08)
+P240 [Normal] Prueba 24 (HU08-04)
+P241 [Normal] Autor: Juan Carlos Uriarte Padilla
+P242 [Normal] Copiloto: Luis Alberto Hernández Velasco
+P243 [Normal] Historia que verifica: Historia de Usuario 8 (HU-08)
+P244 [Heading 1] 5 Captura Tablero del Clock Cycle 2 (Sprint 2) actualizado
+P245 [Normal] Captura del tablero con el tablero actualizado.
+P246 [Normal]  [imgs: 1]
+P247 [Normal] Captura de la Ready Queue actualizada (Product Backlog)
+P248 [Normal]  [imgs: 1]
+P249 [Normal]  [imgs: 1]
+P250 [Normal] Se encuentran “En curso” puesto a que solamente se realizaron las pruebas en rojo para TDD y aun no se ha completado el código ni se ha integrado.
+P252 [Heading 1] 6 Declaración de uso de IA
+T253 [Normal Table]
+Herramienta de IA | Para qué se usó (código, pruebas o documento) | Integrante que la usó | Quién revisó y validó lo generado
+ChatGPT | Documento (agilizar generación de tablas) | Eric Daniel Salas Martínez | Diego Adriel Segura Ramírez
+Gemini | Pruebas | Héctor Oswaldo Villegas Pérez | Luis Alberto Hernández Velasco
+Gemini | Pruebas | Juan Carlos Uriarte Padilla | Luis Alberto Hernández Velasco
+Gemini | Pruebas | Luis Alberto Hernández Velasco | Héctor Oswaldo Villegas Pérez

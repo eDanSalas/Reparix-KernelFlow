@@ -1,0 +1,229 @@
+5 157 paragraphs 14 tables 1 sections 4 shapes 4 images SHA256=a54b32250d1579f653b50b16bb082f097b2a48b8f76bc5d8dce87c03161b12ff
+P0 [Title] REPARIX
+P1 [Title] Artefacto 5. Metodología Ágil KernelFlow
+P2 [Title] Sprint Review, Sprint Retrospective y Sprint Planning 2
+T4 [Table Grid]
+Nombre del Proyecto | Reparix (Sistema de Seguimiento de Reparaciones)
+Versión del documento | 1.0
+Fecha | 23/11/2026
+Root Dispatcher | Diego Adriel Segura Ramírez
+Interrupt Daemon | Eric Daniel Salas Martínez
+Execution Threads | Luis Alberto Hernández Velasco; / Juan Carlos Uriarte Padillas; / Héctor Oswaldo Villegas Pérez
+P6 [Normal] Reparix (Sistema de Seguimiento de Reparaciones)
+P21 [Heading 1] 1 Resultado de la Sprint Review
+P22 [Normal] Durante la revisión del Sprint 1, se validó el incremento presentado y se confirmó que las dos historias terminadas funcionaban correctamente:
+P23 [Normal] HU-01. Registrar aceptación del presupuesto. El personal autorizado puede registrar la aceptación del cliente y conservar la evidencia asociada al presupuesto vigente.
+P24 [Normal] HU-03. Impedir el inicio de la reparación sin autorización válida. El sistema solo permite iniciar la reparación si existe una aceptación válida de la versión vigente del presupuesto.
+P25 [Normal] Las historias HU-02 (Registrar rechazo del presupuesto), HU-05 (Gestionar roles y permisos), HU-04 (Registrar usuarios internos) y HU-06 (Desactivar usuarios internos) quedaron pendientes al cierre del Clock Cycle 1 (Sprint 1) y se priorizaron para el Clock Cycle 2 (Sprint 2).
+P26 [Normal] Una historia se considera terminada cuando cumple todas las condiciones siguientes (Definición de terminada):
+P27 [Normal] 1. El código está integrado en la rama principal mediante un Pull Request revisado y aprobado por al menos otro desarrollador.
+P28 [Normal] 2. La compilación termina sin errores de sintaxis ni advertencias críticas.
+P29 [Normal] 3. Las pruebas funcionales pasan en el entorno local y las migraciones de PostgreSQL se ejecutan correctamente.
+P30 [Normal] 4. La interfaz está limpia, es responsiva y cumple los criterios de aceptación validados por el Root Dispatcher.
+P31 [Normal] 5. Los criterios de aceptación tienen pruebas reproducibles y evidencia del resultado asociada a la historia.
+P32 [Normal] 6. El backend valida permisos, estados y versiones del presupuesto; las decisiones y los cambios administrativos conservan autor, fecha e historial.
+P33 [Normal] 7. Las pruebas de regresión pasan después de integrar el incremento.
+P34 [Normal] 8. La aplicación funciona en el ambiente de pruebas, con instrucciones de instalación y migración actualizadas y sin defectos críticos de ejecución.
+P35 [Normal] El Root Dispatcher valida las historias en Benchmark & SysOutput. Los Execution Threads mantienen la calidad técnica y el cumplimiento de esta definición.
+P36 [Normal] Donde las historias desarrolladas si cumplen con la definición de terminado.
+P37 [Normal] Retroalimentación sobre la aplicación. Se recomendó acortar los folios de las órdenes para facilitar su consulta; la aplicación fue adecuada.
+P38 [Normal] Incremento funcionando
+P39 [Normal]  [imgs: 1]
+P40 [Heading 1] 2 Acciones de mejora de la retrospective
+T41 [Normal Table]
+¿Qué funcionó? | ¿Qué no funcionó? | ¿Qué cambiamos en el Sprint 2? (acción) | Responsable
+Se entregó un incremento funcional. La Sprint Review confirmó que la HU-01 y la HU-03 funcionaban correctamente. | Quedaron sin terminar historias de usuario seleccionadas para el Clock Cyle 1: HU-02, HU-05, HU-04 y HU-06. | Atender primero las historias pendientes y revisar el avance y los bloqueos en cada reunión diaria para ajustar el plan a tiempo. | Diego Adriel Segura Ramírez / Eric Daniel Salas Martínez
+La demostración permitió validar el flujo de autorización de reparaciones y obtener retroalimentación sobre el uso de los folios. | En la Sprint Review se identificó que los folios eran demasiado largos para capturarlos y consultarlos con facilidad. | Incorporar a las pruebas una verificación de que los folios nuevos tengan menos caracteres, esencialmente RPX-NO, donde número es el número del folio. Haciéndolo que los folios tengan 3 caracteres inicialmente, facilitando su consulta. | Luis Alberto Hernández Velasco, Juan Carlos Uriarte Padilla y Héctor Oswaldo Villegas Pérez
+P42 [Heading 1] 3 Product Backlog actualizado
+P43 [Normal] Para el Sprint 2, se priorizaron las historias pendientes del Clock Cycle 1 que evitan reparaciones no autorizadas y restringen las operaciones del personal del taller. El orden es HU-02 Registrar rechazo del presupuesto, HU-05 Gestionar roles y permisos, HU-04 Registrar usuarios internos y HU-06 Desactivar usuarios internos.
+P44 [Normal] A continuación, se priorizaron las historias que permiten cerrar órdenes y dejar evidencia de la salida física de los equipos: HU-07 Confirmar entrega física, HU-08 Registrar cancelación y HU-09 Registrar devolución física. Finalmente, se incorporaron las historias que permiten al cliente consultar sus propias órdenes de forma segura: HU-10 Acceder al seguimiento propio, HU-11 Consultar avance de reparación y HU-12 Proteger información interna.
+P45 [Normal] Imágenes del Ready Queue (Backlog actualizado y ordenado por valor), primero lo pendiente después los incrementos nuevos.
+P46 [Normal]  [imgs: 1]
+P47 [Normal]  [imgs: 1]
+P48 [Heading 1] 4 Objetivo del Sprint 2
+P49 [Normal] Completar las historias pendientes del Clock Cycle 1 sobre el registro del rechazo de presupuestos y la gestión de cuentas, roles y permisos internos, y ampliar Reparix para que el taller pueda cancelar órdenes con un motivo registrado y documentar la entrega o devolución física de los equipos, y para que los clientes puedan consultar de forma segura el estado y la última actualización de sus propias órdenes, preservando la confidencialidad de la información interna del taller.
+P50 [Heading 1] 5 Sprint Backlog 2
+P51 [Normal] Historias elegidas y ordenadas por valor
+P52 [Heading 2] 1 HU-02 Registrar rechazo del presupuesto
+P53 [Normal] Clock Cycle 2
+P54 [Normal] Como personal autorizado de recepción, quiero registrar el rechazo del presupuesto comunicado al cliente, para evitar iniciar trabajos rechazados y preparar la gestión posterior.
+P55 [Normal] Valor. Protege la decisión del cliente y previene reparaciones no deseadas.
+P56 [Normal] Condiciones de aceptación
+P57 [Normal] 1. Al registrar un rechazo, se guardan la orden, la versión vigente del presupuesto, el canal, la evidencia, la fecha y hora y el usuario responsable; si falta un dato obligatorio, no se guarda la decisión.
+P58 [Normal] 2. Con rechazo vigente no se permite avanzar a En reparación.
+P59 [Normal] 3. El rechazo no registra entrega ni devolución física; la decisión queda en historial.
+P60 [Heading 2] 2 HU-05 Gestionar roles y permisos
+P61 [Normal] Clock Cycle 2
+P62 [Normal] Como administrador del taller, quiero asignar o modificar roles y permisos de cuentas internas, para restringir las operaciones según la función de cada integrante.
+P63 [Normal] Valor. Evita accesos indebidos y cambios operativos fuera de atribución.
+P64 [Normal] Condiciones de aceptación
+P65 [Normal] 1. Solo una cuenta administrativa autorizada modifica roles y el cambio queda guardado con historial.
+P66 [Normal] 2. El sistema impide escalamiento de privilegios no autorizado, incluido el intento del propio usuario.
+P67 [Normal] 3. La API rechaza operaciones incompatibles con el rol aun si se omite la interfaz.
+P68 [Heading 2] 3 HU-04 Registrar usuarios internos
+P69 [Normal] Clock Cycle 2
+P70 [Normal] Como administrador del taller, quiero crear cuentas individuales para el personal interno, para atribuir las operaciones a responsables identificables.
+P71 [Normal] Valor. Permite operar con cuentas nominativas y auditoría sin cuentas compartidas.
+P72 [Normal] Condiciones de aceptación
+P73 [Normal] 1. Los datos obligatorios válidos y el rol permitido generan una cuenta interna única.
+P74 [Normal] 2. Una cuenta duplicada por identificador único se rechaza sin crear otro registro.
+P75 [Normal] 3. Una persona sin permisos administrativos no puede registrar una cuenta.
+P76 [Heading 2] 4 HU-06 Desactivar usuarios internos
+P77 [Normal] Clock Cycle 2
+P78 [Normal] Como administrador del taller, quiero desactivar cuentas que ya no deben utilizar el sistema, para impedir operaciones futuras sin perder la autoría histórica.
+P79 [Normal] Valor. Reduce el riesgo de accesos persistentes y preserva trazabilidad.
+P80 [Normal] Condiciones de aceptación
+P81 [Normal] 1. El administrador autorizado desactiva la cuenta y se registra quién y cuándo lo hizo.
+P82 [Normal] 2. Una cuenta desactivada no puede iniciar nuevas sesiones ni ejecutar operaciones posteriores.
+P83 [Normal] 3. Los registros históricos continúan asociados al usuario original.
+P84 [Heading 2] 5 HU-07 Confirmar entrega física
+P85 [Normal] Clock Cycle 2
+P86 [Normal] Como personal de recepción, quiero registrar formalmente la entrega de un equipo listo para recoger, para acreditar que el equipo dejó físicamente la custodia del taller.
+P87 [Normal] Valor. Evita declarar entregado algo que solo está terminado.
+P88 [Normal] Condiciones de aceptación
+P89 [Normal] 1. Para una orden en Listo para recoger, una confirmación autorizada registra receptor, evidencia, fecha y hora y responsable, agrega el movimiento al historial y cambia el estado a Entregado.
+P90 [Normal] 2. En diagnóstico o reparación no se puede confirmar salida física.
+P91 [Normal] 3. Los reintentos no duplican la entrega ni su movimiento.
+P92 [Heading 2] 6 HU-08 Registrar cancelación
+P93 [Normal] Clock Cycle 2
+P94 [Normal] Como personal de recepción autorizado, quiero cancelar una orden documentando su motivo, para evitar que un servicio cancelado continúe sin control.
+P95 [Normal] Valor. Clarifica el fin administrativo del servicio y conserva responsabilidades.
+P96 [Normal] Condiciones de aceptación
+P97 [Normal] 1. Al cancelar una orden habilitada para esa transición, se exige un motivo y se guardan fecha y hora, usuario responsable y cambio de estado en el historial.
+P98 [Normal] 2. Cancelar no equivale a devolver el equipo ni a completar una reparación.
+P99 [Normal] 3. Se rechaza una cancelación sin permiso o en estado incompatible, sin alterar datos.
+P100 [Heading 2] 7 HU-09 Registrar devolución física
+P101 [Normal] Clock Cycle 2
+P102 [Normal] Como personal de recepción, quiero documentar la devolución de un equipo cuyo servicio fue cancelado o rechazado, para dejar evidencia del fin de la custodia del taller.
+P103 [Normal] Valor. Previene pérdidas y reclamos sobre equipos devueltos.
+P104 [Normal] Condiciones de aceptación
+P105 [Normal] 1. Para una orden con servicio cancelado o presupuesto rechazado, al confirmar la devolución se registran receptor, evidencia, fecha y hora y responsable, se agrega el movimiento al historial y la orden pasa a Devuelto.
+P106 [Normal] 2. Si la orden no tiene un servicio cancelado ni un presupuesto rechazado, se rechaza la devolución sin modificar el estado.
+P107 [Normal] 3. Un segundo envío de la misma devolución no genera duplicados.
+P108 [Heading 2] 10 HU-10 Acceder al seguimiento propio
+P109 [Normal] Clock Cycle 2
+P110 [Normal] Como cliente, quiero acceder de forma segura al seguimiento de mis órdenes, para consultar mis equipos sin exponer información de otros clientes.
+P111 [Normal] Valor. Ofrece autoservicio manteniendo la privacidad.
+P112 [Normal] Condiciones de aceptación
+P113 [Normal] 1. Con una credencial vigente vinculada al cliente se permite consultar exclusivamente las órdenes asociadas a su identidad.
+P114 [Normal] 2. Credenciales inválidas o vencidas y órdenes ajenas se rechazan sin revelar información.
+P115 [Normal] 3. Conocer el folio de otra orden no permite consultarla.
+P116 [Heading 2] 11 HU-11 Consultar avance de reparación
+P117 [Normal] Clock Cycle  2
+P118 [Normal] Como cliente, quiero consultar el estado y última actualización de mi equipo, para conocer el avance sin llamar constantemente al taller.
+P119 [Normal] Valor. Reduce incertidumbre y consultas de seguimiento.
+P120 [Normal] Condiciones de aceptación
+P121 [Normal] 1. Al consultar una orden propia se muestran estado, última actualización y resumen autorizado procedentes de los datos persistidos.
+P122 [Normal] 2. La consulta no modifica el estado ni los registros operativos.
+P123 [Normal] 3. Ante falla de servicio, se comunica el error sin presentar datos antiguos como actuales.
+P124 [Heading 2] 12 HU-12 Proteger información interna
+P125 [Normal] Clock Cycle 2
+P126 [Normal] Como responsable del taller, quiero excluir notas internas y datos ajenos de la consulta del cliente, para preservar confidencialidad de información operativa y personal.
+P127 [Normal] Valor. Evita filtraciones por vistas o API.
+P128 [Normal] Condiciones de aceptación
+P129 [Normal] 1. La consulta solo entrega campos autorizados para la identidad y orden solicitadas.
+P130 [Normal] 2. Notas internas y datos ajenos no aparecen ni en interfaz ni en respuesta de API.
+P131 [Normal] 3. Una consulta directa de orden ajena se deniega sin exponer su contenido.
+P132 [Normal] Tareas con Responsables
+P133 [Heading 2] HU 02 Registrar rechazo del presupuesto
+T134 [Normal Table]
+Tarea | Trabajo y evidencia | Responsable | Pareja | Horas persona
+02-01 | Reutilizar API para registrar rechazo con trazabilidad. | Héctor | Luis | 1
+02-02 | Agregar opción Angular de rechazo con confirmación. | Luis | Juan | 1
+02-03 | Probar que rechazo no inicia reparación ni devolución. | Juan | Héctor | 1
+P136 [Heading 2] HU 05 Gestionar roles y permisos
+T137 [Normal Table]
+Tarea | Trabajo y evidencia | Responsable | Pareja | Horas persona
+05-01 | Crear interfaz de asignación/modificación de roles. | Luis | Juan | 1
+05-02 | API de modificación de roles, restricciones y auditoría. | Héctor | Luis | 1
+05-03 | Probar permisos de API y escalada indebida. | Juan | Héctor | 1
+P139 [Heading 2] HU 04 Registrar usuarios internos
+T140 [Normal Table]
+Tarea | Trabajo y evidencia | Responsable | Pareja | Horas persona
+04-01 | API de alta, identificador único y campos requeridos. | Héctor | Juan | 1
+04-02 | Formulario Angular de alta y validaciones. | Luis | Héctor | 1
+04-03 | Probar duplicados y altas por usuarios no administrativos. | Juan | Luis | 1
+P142 [Heading 2] HU 06 Desactivar usuarios internos
+T143 [Normal Table]
+Tarea | Trabajo y evidencia | Responsable | Pareja | Horas persona
+06-01 | Desactivación y bloqueo de nuevas operaciones/sesiones. | Juan | Héctor | 1
+06-02 | Interfaz de desactivación con confirmación. | Luis | Héctor | 1
+06-03 | Probar conservación de autoría y denegación posterior. | Juan | Luis | 1
+P145 [Heading 2] HU-07  Confirmar entrega física
+T146 [Normal Table]
+Tarea | Trabajo y evidencia | Responsable | Pareja | Horas persona
+07-01 | Validar en la API el permiso de recepción y el estado Listo para recoger. | Luis | Juan | 1
+07-02 | Validar receptor y evidencia. Tomar la fecha y hora del servidor y el responsable de la sesión. | Héctor | Juan | 1
+07-03 | Guardar la entrega y su movimiento en el historial al cambiar a Entregado, en una sola transacción. | Juan | Luis | 1
+07-04 | Reutilizar el resultado de una entrega ya registrada cuando se reintente la confirmación. | Juan | Héctor | 1
+07-05 | Conectar el formulario de entrega en Angular con la API y mostrar el resultado de la confirmación. | Luis | Juan | 1
+07-06 | Probar la entrega autorizada y verificar receptor, evidencia, fecha, hora y responsable en el registro. | Héctor | Juan | 1
+07-07 | Probar el bloqueo en diagnóstico, en reparación y sin permiso. Verificar que la orden y su historial se conservan. | Luis | Héctor | 1
+07-08 | Repetir la confirmación y comprobar que existe una sola entrega y un solo movimiento. | Héctor | Luis | 1
+P148 [Heading 2] HU-08  Registrar cancelación
+T149 [Normal Table]
+Tarea | Trabajo y evidencia | Responsable | Pareja | Horas persona
+08-01 | Aplicar el permiso de cancelación al endpoint que procesa la solicitud. | Luis | Juan | 1
+08-02 | Validar que el estado actual de la orden permita la transición a Cancelado. | Héctor | Juan | 1
+08-03 | Exigir un motivo y rechazar valores vacíos o compuestos solo por espacios. | Juan | Luis | 1
+08-04 | Guardar el cambio a Cancelado y registrar motivo, fecha, hora y responsable en el historial, en una sola transacción. | Juan | Héctor | 1
+08-05 | Conectar el formulario de cancelación en Angular con la API y mostrar la confirmación o el motivo del rechazo. | Luis | Juan | 1
+08-06 | Probar una cancelación válida y verificar que se conserva la custodia y no se registra una reparación completada. | Héctor | Juan | 1
+08-07 | Probar la cancelación sin permiso y desde un estado incompatible. Verificar que se conservan los datos y el historial. | Luis | Héctor | 1
+08-08 | Probar solicitudes sin motivo o con solo espacios. Verificar que no cambian el estado ni el historial. | Héctor | Luis | 1
+P151 [Heading 2] HU-09  Registrar devolución física
+T152 [Normal Table]
+Tarea | Trabajo y evidencia | Responsable | Pareja | Horas persona
+09-01 | Validar en la API el permiso de recepción y que la orden tenga un servicio cancelado o un presupuesto rechazado. | Luis | Juan | 1
+09-02 | Validar receptor y evidencia. Tomar la fecha y hora del servidor y el responsable de la sesión. | Héctor | Juan | 1
+09-03 | Guardar la devolución y su movimiento en el historial al cambiar a Devuelto, en una sola transacción. | Juan | Luis | 1
+09-04 | Evitar un segundo registro de devolución para la misma orden al reenviar la confirmación. | Juan | Héctor | 1
+09-05 | Conectar el formulario de devolución en Angular con la API y mostrar el resultado de la confirmación. | Luis | Juan | 1
+09-06 | Probar la devolución en una orden cancelada y en otra con presupuesto rechazado. Verificar el registro y el historial. | Héctor | Juan | 1
+09-07 | Probar el rechazo de la devolución en una orden sin cancelación ni presupuesto rechazado. Verificar que conserva su estado. | Luis | Héctor | 1
+09-08 | Reenviar una devolución confirmada y comprobar que existe un solo registro y un solo movimiento. | Héctor | Luis | 1
+P154 [Heading 2] HU-10  Acceder al seguimiento propio
+T155 [Normal Table]
+Tarea | Trabajo y evidencia | Responsable | Pareja | Horas persona
+10-01 | Validar en la API que la credencial de seguimiento sea válida y esté vigente. | Luis | Juan | 1
+10-02 | Obtener la identidad del cliente en el servidor a partir de la credencial validada. | Héctor | Juan | 1
+10-03 | Filtrar el listado de seguimiento por la identidad autenticada. | Juan | Luis | 1
+10-04 | Buscar el detalle por folio e identidad autenticada en la misma consulta. | Juan | Héctor | 1
+10-05 | Conectar el acceso de seguimiento en Angular con la API y mostrar el resultado de la autenticación. | Luis | Juan | 1
+10-06 | Probar con una credencial vigente que el listado y el detalle muestran solo órdenes del cliente autenticado. | Héctor | Juan | 1
+10-07 | Probar credenciales inválidas y vencidas. Verificar que las respuestas no contienen datos de órdenes. | Luis | Héctor | 1
+10-08 | Solicitar directamente el folio de otro cliente y verificar que la respuesta no revela datos de esa orden. | Héctor | Luis | 1
+P157 [Heading 2] HU-11  Consultar avance de reparación
+T158 [Normal Table]
+Tarea | Trabajo y evidencia | Responsable | Pareja | Horas persona
+11-01 | Obtener el estado y la fecha de la última actualización desde los datos persistidos de la orden. | Luis | Juan | 1
+11-02 | Obtener el resumen autorizado desde los datos persistidos que alimentan el seguimiento. | Héctor | Juan | 1
+11-03 | Integrar estado, actualización y resumen en la consulta de detalle de solo lectura. | Juan | Luis | 1
+11-04 | Mostrar estado, última actualización y resumen en la vista Angular de seguimiento. | Juan | Héctor | 1
+11-05 | Mostrar un error de consulta y limpiar los datos anteriores de la vista si la solicitud falla. | Luis | Juan | 1
+11-06 | Actualizar una orden de prueba y comprobar que la vista muestra los nuevos valores persistidos. | Héctor | Juan | 1
+11-07 | Comparar el estado y los registros operativos antes y después de la consulta para comprobar que se conservan. | Luis | Héctor | 1
+11-08 | Simular una falla después de una consulta exitosa y verificar que la vista muestra el error sin datos anteriores. | Héctor | Luis | 1
+P160 [Heading 2] HU-12  Proteger información interna
+T161 [Normal Table]
+Tarea | Trabajo y evidencia | Responsable | Pareja | Horas persona
+12-01 | Definir los campos visibles para el cliente en el listado y en el detalle de seguimiento. | Luis | Juan | 1
+12-02 | Proyectar en el listado únicamente los campos autorizados de las órdenes propias. | Héctor | Juan | 1
+12-03 | Construir la respuesta de detalle con los campos autorizados de la orden solicitada. | Juan | Luis | 1
+12-04 | Vincular la vista Angular solo a los campos autorizados del seguimiento. | Juan | Héctor | 1
+12-05 | Probar con notas internas y datos de otro cliente que el listado de la API no los incluya. | Luis | Juan | 1
+12-06 | Probar que la respuesta de detalle de una orden propia contiene solo los campos permitidos. | Héctor | Juan | 1
+12-07 | Verificar en Angular que el listado y el detalle muestran los datos autorizados sin notas internas ni datos ajenos. | Luis | Héctor | 1
+12-08 | Solicitar una orden ajena directamente a la API y comprobar que la denegación no incluye su contenido. | Héctor | Luis | 1
+P163 [Normal] Parejas
+T164 [Normal Table]
+Pareja | Ciclo impar / Conductor / copiloto | Ciclo par / Conductor / copiloto | Revisión y pruebas
+P1 | Luis / Juan | Juan / Luis | Héctor
+P2 | Héctor / Juan | Juan / Héctor | Luis
+P3 | Luis / Héctor | Héctor / Luis | Juan
+P166 [Normal] Captura del tablero con el Clock Cycle (Sprint 2) inicializado.
+P167 [Normal]  [imgs: 1]
+P168 [Heading 1] 6 Declaración de uso de IA
+T169 [Normal Table]
+Herramienta de IA | Para qué se usó (código, pruebas o documento) | Integrante que la usó | Quién revisó y validó lo generado
+ChatGPT | Documento (Agilizar la generación de tablas y textos) | Eric Daniel Salas Martínez | Diego Adriel Segura Ramírez

@@ -1,0 +1,26 @@
+{
+  "desactivacionHttp": 201,
+  "desactivacionSinPermisoHttp": 403,
+  "accesoNuevoHttp": 401,
+  "lecturaSesionAnteriorHttp": 401,
+  "escrituraSesionAnteriorHttp": 401,
+  "sesionesRestantes": 0,
+  "migraciones": [
+    "011-internal-user-deactivation",
+    "016-serialize-session-creation"
+  ],
+  "postgresql": {
+    "cuenta": {
+      "accountId": "56c9e707-a443-4329-8d1f-acda0a785046",
+      "username": "recepcion",
+      "active": false,
+      "actorId": "bdbe134b-cc2a-4311-8331-31769563e632",
+      "changedAt": "2026-11-27T16:18:11.509Z"
+    },
+    "autoria": {
+      "folio": "RPX-000000000001",
+      "createdBy": "56c9e707-a443-4329-8d1f-acda0a785046",
+      "originalActor": "56c9e707-a443-4329-8d1f-acda0a785046"
+    }
+  }
+}

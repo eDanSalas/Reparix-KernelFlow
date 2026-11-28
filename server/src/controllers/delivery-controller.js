@@ -1,11 +1,5 @@
-import { HttpError, uuidPattern } from '../validation.js';
+import { HttpError, normalizeOrderFolio, uuidPattern } from '../validation.js';
 import { confirmDelivery, readDeliveries } from '../models/delivery-model.js';
-
-function orderFolio(req) {
-  const { folio } = req.params;
-  if (!/^RPX-\d{12}$/.test(folio)) throw new HttpError(404, 'Orden no encontrada.');
-  return folio;
-}
 
 function validateDelivery(body) {
   const fields = ['receptor', 'evidencia', 'expectedVersion'];
@@ -32,10 +26,10 @@ function validateDelivery(body) {
 export function deliveryController(pool) {
   return {
     list: async (req, res) => {
-      res.json({ deliveries: await readDeliveries(pool, orderFolio(req)) });
+      res.json({ deliveries: await readDeliveries(pool, normalizeOrderFolio(req.params.folio)) });
     },
     confirm: async (req, res) => {
-      const folio = orderFolio(req);
+      const folio = normalizeOrderFolio(req.params.folio);
       const key = req.get('Idempotency-Key');
       if (!key || !uuidPattern.test(key)) throw new HttpError(400, 'Falta una clave válida para reintentar la entrega.');
       const data = validateDelivery(req.body);

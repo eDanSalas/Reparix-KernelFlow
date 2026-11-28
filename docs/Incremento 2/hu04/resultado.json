@@ -1,0 +1,22 @@
+{
+  "altaHttp": 201,
+  "duplicadoHttp": 409,
+  "altaSinPermisoHttp": 403,
+  "sesionNuevaCuentaHttp": 200,
+  "cuentaVisibleEnCatalogoTecnicos": true,
+  "contrasenaDerivada": true,
+  "migraciones": [
+    "010-internal-user-registration",
+    "015-internal-user-registration-history"
+  ],
+  "postgresql": {
+    "id": "c2f68a84-8ed9-43a1-8434-e2eaadfbe58b",
+    "username": "tecnico.hu04",
+    "name": "María Técnica Demo",
+    "role": "tecnico",
+    "active": true,
+    "actorId": "9c00f6a1-8959-4705-86a0-0d157c2890f1",
+    "initialRole": "tecnico",
+    "registeredAt": "2026-11-27T16:18:15.296Z"
+  }
+}

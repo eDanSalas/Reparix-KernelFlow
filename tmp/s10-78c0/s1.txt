@@ -1,0 +1,229 @@
+1 190 paragraphs 13 tables 1 sections 3 shapes 3 images SHA256=3186534ea79410ec8d2491f2e1f47b7ac79034af4968294ae578aa37106040e2
+P0 [Title] REPARIX
+P1 [Title] Artefacto 1. Metodología Ágil KernelFlow
+P2 [Title] Planificación Clock Cycle 1
+T4 [Table Grid]
+Nombre del proyecto | Reparix (Sistema de Seguimiento de Reparaciones)
+Versión del documento | 1.0
+Fecha | 17/11/2026
+Root Dispatcher | Diego Adriel Segura Ramírez
+Interrupt Daemon | Eric Daniel Salas Martínez
+Execution Threads | Luis Alberto Hernández Velasco; / Juan Carlos Uriarte Padillas; / Héctor Oswaldo Villegas Pérez
+P6 [Normal] Reparix (Sistema de Seguimiento de Reparaciones)
+P21 [Heading 1] 1 Ready Queue
+P22 [Normal] System Goal: Completar la autorización de presupuestos, la administración de usuarios, el cierre de órdenes y la consulta segura del cliente sobre la base desarrollada con OpenUP.
+P23 [Normal] La Ready Queue está ordenada de mayor a menor valor. El Root Dispatcher administra su prioridad con los aportes técnicos de los Execution Threads.
+T24 [Normal Table]
+Orden | Historia | Funcionalidad | Sprint | Valor para el taller
+1 | HU-01 | Registrar aceptación | S1 | Autorizar trabajos con evidencia válida.
+2 | HU-03 | Comprobar autorización vigente | S1 | Bloquear trabajos sin aceptación del presupuesto actual.
+3 | HU-02 | Registrar rechazo | S1 | Evitar reparaciones rechazadas.
+4 | HU-05 | Gestionar roles/permisos | S1 | Limitar acciones indebidas.
+5 | HU-04 | Registrar usuarios internos | S1 | Identificar responsables.
+6 | HU-06 | Desactivar usuarios | S1 | Revocar accesos y conservar historial.
+7 | HU-07 | Confirmar entrega física | S2 | Acreditar salida y fin de custodia.
+8 | HU-08 | Cancelar orden | S2 | Registrar cancelación sin confundir devolución.
+9 | HU-09 | Confirmar devolución | S2 | Cerrar custodia tras cancelación o rechazo.
+10 | HU-10 | Acceso seguro del cliente | S2 | Evitar consultas ajenas.
+11 | HU-11 | Consultar avance | S2 | Mostrar estado y actualización vigentes.
+12 | HU-12 | Proteger datos internos | S2 | No exponer campos ni órdenes de terceros.
+P26 [Normal] El Clock Cycle 1 concentra la autorización de trabajos y el control de acceso. El Clock Cycle 2 reúne la entrega, la devolución y el seguimiento del cliente.
+P28 [Heading 1] Historias de la Ready Queue
+P29 [Normal] Orden de valor 1 a 3
+P30 [Heading 2] 1 HU-01 Registrar aceptación del presupuesto
+P31 [Normal] Clock Cycle 1
+P32 [Normal] Como personal autorizado de recepción, quiero registrar la aceptación del presupuesto vigente comunicado al cliente, para conservar evidencia de autorización antes de iniciar la reparación.
+P33 [Normal] Valor. Evita intervenciones sin consentimiento y disputas sobre el presupuesto.
+P34 [Normal] Condiciones de aceptación
+P35 [Normal] 1. Dado un presupuesto vigente, al guardar la aceptación con canal, evidencia y responsable, la decisión queda asociada a esa orden y versión; si falta un dato obligatorio, se rechaza el registro.
+P36 [Normal] 2. Una persona sin permiso recibe una denegación y no se registra la decisión.
+P37 [Normal] 3. La operación conserva fecha/hora y autor en historial y no inicia la reparación automáticamente.
+P38 [Heading 2] 2 HU-03 Validar autorización vigente
+P39 [Normal] Clock Cycle 1
+P40 [Normal] Como responsable del taller, quiero impedir iniciar reparación sin la aceptación válida del presupuesto vigente, para garantizar que únicamente se realicen trabajos autorizados.
+P41 [Normal] Valor. Disminuye el riesgo contractual y operativo de reparaciones no autorizadas.
+P42 [Normal] Condiciones de aceptación
+P43 [Normal] 1. Con aceptación de la versión actual y rol autorizado, se permite la transición definida a En reparación.
+P44 [Normal] 2. Con decisión inexistente, rechazada o perteneciente a versión anterior, se deniega la transición sin modificar estado ni historial de éxito.
+P45 [Normal] 3. Si el presupuesto cambia de versión, una autorización previa no habilita el nuevo trabajo.
+P46 [Heading 2] 3 HU-02 Registrar rechazo del presupuesto
+P47 [Normal] Clock Cycle 1
+P48 [Normal] Como personal autorizado de recepción, quiero registrar el rechazo del presupuesto comunicado al cliente, para evitar iniciar trabajos rechazados y preparar la gestión posterior.
+P49 [Normal] Valor. Protege la decisión del cliente y previene reparaciones no deseadas.
+P50 [Normal] Condiciones de aceptación
+P51 [Normal] 1. Al registrar un rechazo, se guardan la orden, la versión vigente del presupuesto, el canal, la evidencia, la fecha y hora y el usuario responsable; si falta un dato obligatorio, no se guarda la decisión.
+P52 [Normal] 2. Con rechazo vigente no se permite avanzar a En reparación.
+P53 [Normal] 3. El rechazo no registra entrega ni devolución física; la decisión queda en historial.
+P55 [Heading 1] Historias de la Ready Queue
+P56 [Normal] Orden de valor 4 a 6
+P57 [Heading 2] 4 HU-05 Gestionar roles y permisos
+P58 [Normal] Clock Cycle 1
+P59 [Normal] Como administrador del taller, quiero asignar o modificar roles y permisos de cuentas internas, para restringir las operaciones según la función de cada integrante.
+P60 [Normal] Valor. Evita accesos indebidos y cambios operativos fuera de atribución.
+P61 [Normal] Condiciones de aceptación
+P62 [Normal] 1. Solo una cuenta administrativa autorizada modifica roles y el cambio queda guardado con historial.
+P63 [Normal] 2. El sistema impide escalamiento de privilegios no autorizado, incluido el intento del propio usuario.
+P64 [Normal] 3. La API rechaza operaciones incompatibles con el rol aun si se omite la interfaz.
+P65 [Heading 2] 5 HU-04 Registrar usuarios internos
+P66 [Normal] Clock Cycle 1
+P67 [Normal] Como administrador del taller, quiero crear cuentas individuales para el personal interno, para atribuir las operaciones a responsables identificables.
+P68 [Normal] Valor. Permite operar con cuentas nominativas y auditoría sin cuentas compartidas.
+P69 [Normal] Condiciones de aceptación
+P70 [Normal] 1. Los datos obligatorios válidos y el rol permitido generan una cuenta interna única.
+P71 [Normal] 2. Una cuenta duplicada por identificador único se rechaza sin crear otro registro.
+P72 [Normal] 3. Una persona sin permisos administrativos no puede registrar una cuenta.
+P73 [Heading 2] 6 HU-06 Desactivar usuarios internos
+P74 [Normal] Clock Cycle 1
+P75 [Normal] Como administrador del taller, quiero desactivar cuentas que ya no deben utilizar el sistema, para impedir operaciones futuras sin perder la autoría histórica.
+P76 [Normal] Valor. Reduce el riesgo de accesos persistentes y preserva trazabilidad.
+P77 [Normal] Condiciones de aceptación
+P78 [Normal] 1. El administrador autorizado desactiva la cuenta y se registra quién y cuándo lo hizo.
+P79 [Normal] 2. Una cuenta desactivada no puede iniciar nuevas sesiones ni ejecutar operaciones posteriores.
+P80 [Normal] 3. Los registros históricos continúan asociados al usuario original.
+P82 [Heading 1] Historias de la Ready Queue
+P83 [Normal] Orden de valor 7 a 9
+P84 [Heading 2] 7 HU-07 Confirmar entrega física
+P85 [Normal] Clock Cycle 2
+P86 [Normal] Como personal de recepción, quiero registrar formalmente la entrega de un equipo listo para recoger, para acreditar que el equipo dejó físicamente la custodia del taller.
+P87 [Normal] Valor. Evita declarar entregado algo que solo está terminado.
+P88 [Normal] Condiciones de aceptación
+P89 [Normal] 1. Para una orden en Listo para recoger, una confirmación autorizada registra receptor, evidencia, fecha y hora y responsable, agrega el movimiento al historial y cambia el estado a Entregado.
+P90 [Normal] 2. En diagnóstico o reparación no se puede confirmar salida física.
+P91 [Normal] 3. Los reintentos no duplican la entrega ni su movimiento.
+P92 [Heading 2] 8 HU-08 Registrar cancelación
+P93 [Normal] Clock Cycle 2
+P94 [Normal] Como personal de recepción autorizado, quiero cancelar una orden documentando su motivo, para evitar que un servicio cancelado continúe sin control.
+P95 [Normal] Valor. Clarifica el fin administrativo del servicio y conserva responsabilidades.
+P96 [Normal] Condiciones de aceptación
+P97 [Normal] 1. Al cancelar una orden habilitada para esa transición, se exige un motivo y se guardan fecha y hora, usuario responsable y cambio de estado en el historial.
+P98 [Normal] 2. Cancelar no equivale a devolver el equipo ni a completar una reparación.
+P99 [Normal] 3. Se rechaza una cancelación sin permiso o en estado incompatible, sin alterar datos.
+P100 [Heading 2] 9 HU-09 Registrar devolución física
+P101 [Normal] Clock Cycle 2
+P102 [Normal] Como personal de recepción, quiero documentar la devolución de un equipo cuyo servicio fue cancelado o rechazado, para dejar evidencia del fin de la custodia del taller.
+P103 [Normal] Valor. Previene pérdidas y reclamos sobre equipos devueltos.
+P104 [Normal] Condiciones de aceptación
+P105 [Normal] 1. Para una orden con servicio cancelado o presupuesto rechazado, al confirmar la devolución se registran receptor, evidencia, fecha y hora y responsable, se agrega el movimiento al historial y la orden pasa a Devuelto.
+P106 [Normal] 2. Si la orden no tiene un servicio cancelado ni un presupuesto rechazado, se rechaza la devolución sin modificar el estado.
+P107 [Normal] 3. Un segundo envío de la misma devolución no genera duplicados.
+P109 [Heading 1] Historias de la Ready Queue
+P110 [Normal] Orden de valor 10 a 12
+P111 [Heading 2] 10 HU-10 Acceder al seguimiento propio
+P112 [Normal] Clock Cycle 2
+P113 [Normal] Como cliente, quiero acceder de forma segura al seguimiento de mis órdenes, para consultar mis equipos sin exponer información de otros clientes.
+P114 [Normal] Valor. Ofrece autoservicio manteniendo la privacidad.
+P115 [Normal] Condiciones de aceptación
+P116 [Normal] 1. Con una credencial vigente vinculada al cliente se permite consultar exclusivamente las órdenes asociadas a su identidad.
+P117 [Normal] 2. Credenciales inválidas o vencidas y órdenes ajenas se rechazan sin revelar información.
+P118 [Normal] 3. Conocer el folio de otra orden no permite consultarla.
+P119 [Heading 2] 11 HU-11 Consultar avance de reparación
+P120 [Normal] Clock Cycle  2
+P121 [Normal] Como cliente, quiero consultar el estado y última actualización de mi equipo, para conocer el avance sin llamar constantemente al taller.
+P122 [Normal] Valor. Reduce incertidumbre y consultas de seguimiento.
+P123 [Normal] Condiciones de aceptación
+P124 [Normal] 1. Al consultar una orden propia se muestran estado, última actualización y resumen autorizado procedentes de los datos persistidos.
+P125 [Normal] 2. La consulta no modifica el estado ni los registros operativos.
+P126 [Normal] 3. Ante falla de servicio, se comunica el error sin presentar datos antiguos como actuales.
+P127 [Heading 2] 12 HU-12 Proteger información interna
+P128 [Normal] Clock Cycle 2
+P129 [Normal] Como responsable del taller, quiero excluir notas internas y datos ajenos de la consulta del cliente, para preservar confidencialidad de información operativa y personal.
+P130 [Normal] Valor. Evita filtraciones por vistas o API.
+P131 [Normal] Condiciones de aceptación
+P132 [Normal] 1. La consulta solo entrega campos autorizados para la identidad y orden solicitadas.
+P133 [Normal] 2. Notas internas y datos ajenos no aparecen ni en interfaz ni en respuesta de API.
+P134 [Normal] 3. Una consulta directa de orden ajena se deniega sin exponer su contenido.
+P136 [Heading 1] 2 Burst Goal del Clock Cycle 1
+P137 [Normal] Implementar el registro seguro de aceptación y rechazo de presupuestos, junto con la administración de usuarios y permisos, para impedir reparaciones no autorizadas y garantizar la trazabilidad de las operaciones del taller.
+P138 [Normal] Este Clock Cycle permite decidir qué trabajos pueden comenzar, identificar a quienes operan Reparix y limitar sus acciones según sus permisos.
+P139 [Heading 1] 3 Instruction Register
+P140 [Normal] Los Execution Threads administran las seis historias seleccionadas y sus tareas. La prioridad de negocio se conserva, aunque una dependencia técnica se construya primero.
+T141 [Normal Table]
+Orden de valor | Historia | Resultado del Clock Cycle 1
+1 | HU-01 | Registrar aceptación del presupuesto
+2 | HU-03 | Validar autorización vigente
+3 | HU-02 | Registrar rechazo del presupuesto
+4 | HU-05 | Gestionar roles y permisos
+5 | HU-04 | Registrar usuarios internos
+6 | HU-06 | Desactivar usuarios internos
+P143 [Normal] Las tareas se estiman en horas-persona. En una tarea en pareja, 3 horas-persona corresponden a dos integrantes trabajando 1,5 horas; la responsabilidad del incremento es compartida por los Execution Threads.
+P144 [Heading 2] Preparación técnica
+T145 [Normal Table]
+Tarea | Trabajo y evidencia | Responsable | Pareja | Horas persona
+BASE-01 | Revisar integración de CU-01, CU-02, CU-03 y CU-05, entorno, esquema y pruebas existentes. | Luis | P1 | 3
+BASE-02 | Precisar con Root Dispatcher las reglas de autorización, identidad y permisos y sus criterios de aceptación. | Juan | Individual | 1,5
+BASE-03 | Definir contratos de API, esquema de decisiones y matriz de permisos. | Héctor | P2 | 3
+P147 [Normal] La construcción parte de los contratos y permisos, integra la decisión del presupuesto y valida la transición a reparación. El registro de decisiones conserva la versión y la autoría.
+P149 [Heading 1] Tareas del Clock Cycle 1
+P150 [Heading 2] HU 01 Registrar aceptación del presupuesto
+T151 [Normal Table]
+Tarea | Trabajo y evidencia | Responsable | Pareja | Horas persona
+01-01 | Migración para decisión, versión y evidencia. | Héctor | Juan | 3
+01-02 | Implementar API de aceptación y auditoría transaccional. | Héctor | Luis | 4
+01-03 | Formulario Angular de aceptación y mensajes. | Luis | Hector | 3
+01-04 | Pruebas de aceptación válida, inválida y usuario sin permiso. | Juan | Luis | 1,5
+P153 [Heading 2] HU 03 Validar autorización vigente
+T154 [Normal Table]
+Tarea | Trabajo y evidencia | Responsable | Pareja | Horas persona
+03-01 | Verificar bloqueo de transición a reparación según aceptación. | Juan | Héctor | 3
+03-02 | Impedir que una aceptación de versión anterior autorice el presupuesto vigente y conservar su historial. | Héctor | Luis | 4
+03-03 | Probar matriz aceptación/rechazo/versiones/transiciones. | Juan | Luis | 1,5
+P156 [Heading 2] HU 02 Registrar rechazo del presupuesto
+T157 [Normal Table]
+Tarea | Trabajo y evidencia | Responsable | Pareja | Horas persona
+02-01 | Reutilizar API para registrar rechazo con trazabilidad. | Héctor | Luis | 3
+02-02 | Agregar opción Angular de rechazo con confirmación. | Luis | Juan | 2
+02-03 | Probar que rechazo no inicia reparación ni devolución. | Juan | Héctor | 1
+P160 [Heading 2] HU 05 Gestionar roles y permisos
+T161 [Normal Table]
+Tarea | Trabajo y evidencia | Responsable | Pareja | Horas persona
+05-01 | Crear interfaz de asignación/modificación de roles. | Luis | Juan | 3
+05-02 | API de modificación de roles, restricciones y auditoría. | Héctor | Luis | 4
+05-03 | Probar permisos de API y escalada indebida. | Juan | Héctor | 1,5
+P163 [Heading 2] HU 04 Registrar usuarios internos
+T164 [Normal Table]
+Tarea | Trabajo y evidencia | Responsable | Pareja | Horas persona
+04-01 | API de alta, identificador único y campos requeridos. | Héctor | Juan | 4
+04-02 | Formulario Angular de alta y validaciones. | Luis | Héctor | 3
+04-03 | Probar duplicados y altas por usuarios no administrativos. | Juan | Luis | 1,5
+P166 [Heading 2] HU 06 Desactivar usuarios internos
+T167 [Normal Table]
+Tarea | Trabajo y evidencia | Responsable | Pareja | Horas persona
+06-01 | Desactivación y bloqueo de nuevas operaciones/sesiones. | Juan | Héctor | 3
+06-02 | Interfaz de desactivación con confirmación. | Luis | Héctor | 2
+06-03 | Probar conservación de autoría y denegación posterior. | Juan | Luis | 1,5
+P169 [Heading 2] Integración y cierre del incremento
+T170 [Normal Table]
+Tarea | Trabajo y evidencia | Responsable | Pareja | Horas persona
+INT-01 | Revisar PR, aplicar migraciones y fusionar sin romper integración. | Héctor | Luis | 4
+INT-02 | Ejecutar build, regresión, consolidar evidencias y documentación. | Juan | Luis | 2
+P173 [Heading 1] 4 Definition of Bootable / Stable (Definición de Compilado)
+P174 [Normal] Una historia se incorpora a la Stable Kernel Release cuando cumple todas las condiciones siguientes:
+P175 [Normal] 1. El código está integrado en la rama principal mediante un Pull Request revisado y aprobado por al menos otro desarrollador.
+P176 [Normal] 2. La compilación termina sin errores de sintaxis ni advertencias críticas.
+P177 [Normal] 3. Las pruebas funcionales pasan en el entorno local y las migraciones de PostgreSQL se ejecutan correctamente.
+P178 [Normal] 4. La interfaz está limpia, es responsiva y cumple los criterios de aceptación validados por el Root Dispatcher.
+P179 [Normal] 5. Los criterios de aceptación tienen pruebas reproducibles y evidencia del resultado asociada a la historia.
+P180 [Normal] 6. El backend valida permisos, estados y versiones del presupuesto; las decisiones y los cambios administrativos conservan autor, fecha e historial.
+P181 [Normal] 7. Las pruebas de regresión pasan después de integrar el incremento.
+P182 [Normal] 8. La aplicación funciona en el ambiente de pruebas, con instrucciones de instalación y migración actualizadas y sin defectos críticos de ejecución.
+P183 [Normal] El Root Dispatcher valida las historias en Benchmark & SysOutput. Los Execution Threads mantienen la calidad técnica y el cumplimiento de esta definición.
+P184 [Heading 1] 5 Parejas de programación
+P185 [Normal] El conductor escribe el código y ejecuta las pruebas; el copiloto revisa la lógica, los permisos y los casos de prueba. En cada ciclo de 25 minutos intercambian ambos papeles. La rotación continúa durante toda la sesión.
+T186 [Normal Table]
+Pareja | Ciclo impar / Conductor / copiloto | Ciclo par / Conductor / copiloto | Revisión y pruebas
+P1 | Luis / Héctor | Héctor / Luis | Juan
+P2 | Héctor / Juan | Juan / Héctor | Luis
+P3 | Juan / Luis | Luis / Juan | Héctor
+P188 [Normal] Las parejas se organizan en sesiones sucesivas. El integrante restante realiza las tareas individuales de revisión o pruebas. El responsable de seguimiento de cada tarea se mantiene durante los intercambios de conductor y copiloto.
+P189 [Heading 2] Roles de LOK
+T190 [Normal Table]
+Rol KernelFlow | Integrante y responsabilidad
+Root Dispatcher | Diego Adriel Segura Ramírez. Ordena la Ready Queue y valida los criterios y el incremento.
+Interrupt Daemon | Eric Daniel Salas Martínez. Facilita los eventos, elimina bloqueos y da seguimiento a los acuerdos.
+Execution Threads | Luis Alberto Hernández Velasco, Juan Carlos Uriarte Padilla y Héctor Oswaldo Villegas Pérez. Diseñan, programan, revisan y prueban la Stable Kernel Release.
+P197 [Heading 1] 6 Tablero con el Instruction Register
+P198 [Normal] Ready Queue
+P199 [Normal]  [imgs: 1]
+P200 [Normal] Clock Cycle 1 (Historias de Usuario y Tareas)
+P201 [Normal]  [imgs: 1]
+P202 [Normal]  [imgs: 1]

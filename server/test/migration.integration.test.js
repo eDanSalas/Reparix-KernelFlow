@@ -10,7 +10,7 @@ import {transitionState} from '../src/models/state-model.js';
 import {registerInternalUser} from '../src/models/internal-user-model.js';
 import {readRoleChanges} from '../src/models/role-management-model.js';
 for(const [from, title] of [
- [1,'M03 actualización 001 poblada conserva ocho tablas y folio al aplicar 002/003/004'],
+ [1,'M03 actualización 001 poblada conserva ocho tablas y acorta el folio sin reiniciar la secuencia'],
  [2,'M04 actualización 002 poblada conserva nueve tablas y permite registrar diagnósticos y presupuestos'],
  [3,'M05 actualización 003 poblada conserva revisiones y permite cambios de estado'],
  [7,'M06 actualización desde 007 conserva los rechazos históricos sin canal'],
@@ -61,6 +61,8 @@ for(const [from, title] of [
   if(from>=7)tables.push('budget_communications');
   const snapshot=async()=>{const result={};for(const table of tables)result[table]=(await owner.query(`SELECT to_jsonb(t)-'state_changed_at'-'state_changed_by' data FROM reparix.${table} t ORDER BY to_jsonb(t)::text`)).rows;result.sequence=(await owner.query('SELECT last_value,is_called FROM reparix.order_folio_seq')).rows;return result;};
   const before=await snapshot();assert(tables.every(x=>before[x].length>0));
+  assert.equal(before.orders[0].data.folio,'RPX-000000000001');
+  before.orders[0].data.folio='RPX-1';
   const migrate=spawnSync(process.execPath,['scripts/migrate.mjs'],{encoding:'utf8',env:{...process.env,OWNER_DATABASE_URL:url.href}});assert.equal(migrate.status,0,migrate.stderr);assert.deepEqual(await snapshot(),before);
   const appURL=new URL(process.env.DATABASE_URL);appURL.pathname='/'+name;pool=new pg.Pool({connectionString:appURL.href});
   const folio=(await owner.query('SELECT folio FROM reparix.orders WHERE id=$1',[order])).rows[0].folio;

@@ -6,8 +6,8 @@ import { chromium } from 'playwright-core';
 import { startBudgetFixture } from './fixtures/budget.js';
 
 const results = 'test-results/hu02';
-const channel = 'WhatsApp';
-const evidence = 'El cliente rechazó el presupuesto por escrito. Caso HU-02.';
+const channel = 'Correo electrónico';
+const evidence = 'El cliente declinó la revisión 2 por costo. Correo de prueba REP-02.';
 const rejectedMessage = 'El cliente rechazó el presupuesto vigente.';
 
 async function openOrder(page, fixture, username, folio) {
@@ -30,12 +30,15 @@ test('HU02-E2E Angular registra el rechazo y PostgreSQL conserva la custodia y e
   const manager = { id: randomUUID(), name: 'Responsable del taller', role: 'administrador' };
   const port = Number(process.env.REPARIX_BROWSER_PORT || 3001);
   const fixture = await startBudgetFixture({ port, extraUsers: { responsable: manager } });
-  t.after(() => fixture.close());
-  const browser = await chromium.launch({ channel: process.env.REPARIX_BROWSER_CHANNEL || 'msedge' });
-  t.after(() => browser.close());
+  let browser;
+  t.after(async () => {
+    try { await browser?.close(); }
+    finally { await fixture.close(); }
+  });
+  browser = await chromium.launch({ channel: process.env.REPARIX_BROWSER_CHANNEL || 'msedge' });
   await mkdir(results, { recursive: true });
 
-  const { order, route, current, pending } = await fixture.prepareOrder('HU02-E2E');
+  const { order, route, current, pending } = await fixture.prepareOrder('REP-02-RECHAZO');
   const { rows: [before] } = await fixture.owner.query('SELECT * FROM reparix.orders WHERE id=$1', [order.id]);
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   const pageErrors = [];
@@ -81,9 +84,9 @@ test('HU02-E2E Angular registra el rechazo y PostgreSQL conserva la custodia y e
   const history = budgetPanel.locator('article').filter({ hasText: `Revisión ${current.revision} · Rechazada` });
   await history.getByText(evidence, { exact: false }).waitFor();
   assert.match(await history.innerText(), /Ana Recepción Demo/);
-  assert.match(await history.innerText(), /WhatsApp/);
+  await history.getByText(channel, { exact: false }).waitFor();
   assert.equal(await history.locator('time').getAttribute('datetime'), decision.recordedAt);
-  await budgetPanel.screenshot({ path: `${results}/02-historial-movil.png` });
+  await history.screenshot({ path: `${results}/02-historial-movil.png` });
   assert.equal(await form.count(), 0, 'Un rechazo existente no se registra dos veces.');
 
   const admin = await browser.newPage({ viewport: { width: 1440, height: 900 } });

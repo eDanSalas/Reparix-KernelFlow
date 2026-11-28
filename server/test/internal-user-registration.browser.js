@@ -39,17 +39,20 @@ function submitRegistration(page, form) {
 }
 
 test('HU04-E2E Angular crea una cuenta nominativa y PostgreSQL conserva su alta única', { timeout: 60000 }, async t => {
-  const admin = { id: randomUUID(), name: 'Administración Demo HU-04', role: 'administrador' };
+  const admin = { id: randomUUID(), name: 'Julia Administración Demo', role: 'administrador' };
   const fixture = await startBudgetFixture({
     port: Number(process.env.REPARIX_BROWSER_PORT || 3001), extraUsers: { administrador: admin },
   });
-  t.after(() => fixture.close());
-  const browser = await chromium.launch({ channel: process.env.REPARIX_BROWSER_CHANNEL || 'msedge' });
-  t.after(() => browser.close());
+  let browser;
+  t.after(async () => {
+    try { await browser?.close(); }
+    finally { await fixture.close(); }
+  });
+  browser = await chromium.launch({ channel: process.env.REPARIX_BROWSER_CHANNEL || 'msedge' });
   await mkdir(results, { recursive: true });
 
   const account = {
-    username: 'tecnico.hu04', name: 'María Técnica Demo', password: `HU04-${randomUUID()}`, role: 'tecnico',
+    username: 'diego.tecnico', name: 'Diego Técnico Demo', password: `HU04-${randomUUID()}`, role: 'tecnico',
   };
   const page = await browser.newPage({ baseURL: fixture.url, viewport: { width: 390, height: 844 } });
   const errors = [];
@@ -63,7 +66,7 @@ test('HU04-E2E Angular crea una cuenta nominativa y PostgreSQL conserva su alta 
   await submit.and(page.locator(':enabled')).waitFor();
   assert.equal(await form.getByLabel('Contraseña inicial').getAttribute('type'), 'password');
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-  await page.screenshot({ path: `${results}/01-alta-movil.png`, fullPage: true });
+  await form.screenshot({ path: `${results}/01-alta-movil.png` });
 
   const [created] = await submitRegistration(page, form);
   assert.equal(created.status(), 201);
@@ -84,14 +87,14 @@ test('HU04-E2E Angular crea una cuenta nominativa y PostgreSQL conserva su alta 
   await record.getByText(admin.name, { exact: false }).waitFor();
   const displayedTime = await record.locator('time').getAttribute('datetime');
   assert.ok(displayedTime);
-  await page.screenshot({ path: `${results}/02-alta-en-directorio.png` });
+  await page.getByRole('region', { name: 'Gestión de roles' }).screenshot({ path: `${results}/02-alta-en-directorio.png` });
 
   const duplicate = await openRegistration(page);
   await fillRegistration(duplicate, { ...account, name: 'Otro nombre sintético', role: 'recepcion', password: `HU04-${randomUUID()}` });
   const [conflict] = await submitRegistration(page, duplicate);
   assert.equal(conflict.status(), 409);
   await duplicate.getByText('El nombre de usuario ya existe.', { exact: true }).waitFor();
-  await page.screenshot({ path: `${results}/03-duplicado-escritorio.png` });
+  await duplicate.screenshot({ path: `${results}/03-duplicado-escritorio.png` });
 
   const receptionist = await browser.newPage({ baseURL: fixture.url });
   await login(receptionist, fixture, 'recepcion');

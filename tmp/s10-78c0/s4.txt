@@ -1,0 +1,163 @@
+4 203 paragraphs 5 tables 1 sections 33 shapes 33 images SHA256=a30baba6d5f478f13b6682a9ca53c27c2613f0f11a02af5acfa41e1b62b9a1e2
+P0 [Title] REPARIX
+P1 [Title] LOK Incremento1
+P2 [Title] Desarrollo Clock Cycle 1
+T4 [Table Grid]
+Nombre del Proyecto | Reparix (Sistema de Seguimiento de Reparaciones)
+Versión del documento | 1.0
+Fecha | 19/11/2026
+Root Dispatcher | Diego Adriel Segura Ramírez
+Interrupt Daemon | Eric Daniel Salas Martínez
+Execution Threads | Luis Alberto Hernández Velasco; / Juan Carlos Uriarte Padillas; / Héctor Oswaldo Villegas Pérez
+P6 [Normal] Reparix (Sistema de Seguimiento de Reparaciones)
+P21 [Heading 1] 1 Incremento 1 desplegado
+P22 [Normal] URL: https://reparixserver-production.up.railway.app/ [links: ['https://reparixserver-production.up.railway.app/']]
+P23 [Normal] Usuario 1 (Recepcionista): recepcion.demo
+P24 [Normal] Contraseña 1: recepcion.demo
+P25 [Normal] Usuario 2 (Técnico): tecnico.demo
+P26 [Normal] Contraseña 2: tecnicorp.demo
+P27 [Normal] Usuario 3 (Responsable de Taller): responsable.demo
+P28 [Normal] Contraseña 3: responsable.demo
+P29 [Normal] Capturas del producto en la URL (todas las capturas muestran la URL) con las historias seleccionadas terminadas y funcionando, con el formato “Historio de Usuario HU-NO: Resultado Esperado”.
+P30 [Normal] HU-03 · Sin decisión: Captura Pendiente de autorización, el mensaje que exige autorización del presupuesto vigente y el Historial de estados.
+P31 [Normal] Responsable: Usuario 3 - Responsable del Taller
+P32 [Normal]  [imgs: 1]
+P43 [Normal] HU-01 · Campos obligatorios: Registrar aceptación queda deshabilitado para cada campo faltante.
+P44 [Normal] Cuenta
+P45 [Normal] Responsable: Usuario 1 - Recepcionista
+P46 [Normal]  [imgs: 1]
+P47 [Normal]  [imgs: 1]
+P48 [Normal]  [imgs: 1]
+P49 [Normal] HU-01 · Permiso denegado: Al volver a consultar como técnico, el presupuesto sigue sin autorización y no se cuenta con ningún formulario de aceptación.
+P50 [Normal] Responsable: Usuario 2 – Tecnico
+P51 [Normal]  [imgs: 1]
+P52 [Normal]  [imgs: 1]
+P62 [Normal] HU-01 · Aceptación válida: Captura Historial de aceptaciones con la revisión 1, canal, evidencia, responsable, fecha, hora y autor.
+P63 [Normal] Responsable: Usuario 1 – Recepcionista
+P64 [Normal]  [imgs: 1]
+P65 [Normal] HU-03 · Aceptación vigente y rol autorizado: El responsable del taller es quien cambia el estado a “En Reparación”
+P66 [Normal] Responsable: Usuario 3 – Responsable del taller
+P67 [Normal]  [imgs: 1]
+P71 [Normal] HU-03 · Aceptación vigente y rol autorizado: El recepcionista ve reflejado el cambio
+P72 [Normal] Responsable: Usuario 1 – Recepcionista
+P73 [Normal]  [imgs: 1]
+P74 [Normal] HU-03 · Presupuesto rechazado: El cliente rechazó el presupuesto vigente y el estado Pendiente de autorización.
+P75 [Normal] Responsable: Usuario 1 - Recepcionista
+P76 [Normal]  [imgs: 1]
+P80 [Normal] HU-03 · Presupuesto rechazado: El responsable del taller verifica el rechazo y puede reconsiderar el presupuesto.
+P81 [Normal] Responsable: Usuario 3 – Responsable del taller
+P82 [Normal]  [imgs: 1]
+P83 [Normal] HU-03 · Aceptación anterior: Como recepcionista se puede aceptar el rechazo y mantener registro del mismo.
+P84 [Normal] Responsable: Usuario 1 - Recepcionista
+P85 [Normal]  [imgs: 1]
+P89 [Normal] HU-03 · Nueva revisión: El técnico puede hacer una nueva revisión usando como base el registro anterior.
+P90 [Normal] Responsable: Usuario 2 – Tecnico
+P91 [Normal]  [imgs: 1]
+P92 [Normal] HU-03 · Comunicar nuevas revisiones: El recepcionista puede registrar la última revisión
+P93 [Normal] Responsable: Usuario 1 – Recepcionista
+P94 [Normal]  [imgs: 1]
+P97 [Normal] HU-03 · Registrar aceptaciones de nuevas revisiones: El recepcionista registra la revisión
+P98 [Normal] Responsable: Usuario 1 – Recepcionista
+P99 [Normal]  [imgs: 1]
+P100 [Normal] HU-03 · Aceptación de la nueva revisión: Cuando el recepcionista registra la aceptación, el responsable de taller puede pasar al estado: “En reparación” después de una nueva revisión.
+P101 [Normal] Responsable: Usuario 3 – Responsable del Taller
+P102 [Normal]  [imgs: 1]
+P107 [Normal] HU-03 · Aceptación de la nueva revisión: El responsable puede confirmar el cambio de estado
+P108 [Normal] Responsable: Usuario 3 – Responsable del Taller
+P109 [Normal]  [imgs: 1]
+P110 [Normal] HU-03 · Ver cambios recientes: El recepcionista siempre tiene actualizado su dashboard con los cambios recientes
+P111 [Normal] Responsable: Usuario 1 – Recepcionista
+P112 [Normal]  [imgs: 1]
+P115 [Heading 1] 2 Registro del Daily
+P116 [Normal] Fecha: viernes 20 de noviembre del 2026
+P117 [Normal] Hora de inicio: 6:40 p.m.
+P118 [Normal] Hora de fin: 7:00 p.m.
+P119 [Normal] Medio: videollamada a través de Microsoft Teams
+T120 [Normal Table]
+Integrante | Rol | ¿Qué avancé hacia el Objetivo? | ¿Qué haré hoy? | ¿Qué me bloquea?
+Diego Adriel Segura | Root Dispatcher | Verificar que se esta cumpliendo con lo que se nos solicitó. | Verificar el Ready Queue y actualizarlo según lo que reporten que realmente se completó la historia de usuario correspondiente. | No hubo ningún bloqueo.
+Eric Daniel Salas | Interrupt Daemon | Verificar que a través de la metodología se cumpla el ciclo de desarrollo y lo esperado. | Dirigir la daily, así como responder dudas y llevar de una manera correcta de desarrollar a través de la metodología. | Debido a la salida de la universidad y el traslado de cada integrante, la daily se extendió debido a la espera de que todos estuvieran.
+Luis Alberto Hernández | Execution Threads | Continuar con el desarrollo de la aplicación. | Continuar con la programación TDD, pruebas en rojo, verde y refactorización en caso de ser necesario de la historia de usuario. | No hubo ningún bloqueo.
+Juan Carlos Uriarte | Execution Threads | Verificar y validar la lógica del código. | Verificar y analizar la lógica y el código de pruebas de mis compañeros, así como dar una revisión del código que generen. /  | Debido a mi equipo, sigo siendo el copiloto para revisar la lógica y verificar que se esta siguiendo un buen desarrollo; siendo yo el copiloto.
+Héctor Oswaldo Villegas | Execution Threads | Continuar con el desarrollo de la aplicación. | Continuar con la programación TDD, pruebas en rojo, verde y refactorización en caso de ser necesario de la historia de usuario. | No hubo ningún bloqueo.
+P122 [Normal]  [imgs: 2]
+P123 [Normal] Hora de la captura: 6:56 p.m.
+P124 [Normal] Fecha de la captura: 20 de noviembre del 2026
+P125 [Normal] Las respuestas de cada integrante se dieron durante la llamada, de forma conversacional, sin embargo, se dejaron explicados en la tabla del formato de la daily; lo que aparece ahí es lo que cada miembro indicó y se acordó en equipo.
+P126 [Normal] Bloqueos
+P127 [Normal] Bloqueo Técnico (Eric Daniel Salas Martínez): Debido a la salida de la universidad y el traslado de cada integrante, la daily se extendió debido a la espera de que todos estuvieran; esto debido a que los traslados de la universidad a la casa de los integrantes son distintos.
+P128 [Normal] Bloqueos Técnicos (Juan Carlos Uriarte Padilla): surgió un bloqueo al momento de reinstalar el proyecto desde el repositorio, específicamente con la forma en que esta contenerizada la base de datos.
+P129 [Normal] Acuerdos
+P130 [Normal] Como Interrupt Daemon, para cada Daily se le puede dar una holgura, puesto que para cada integrante el traslado y actividades (como trabajar para mantenerse) pueden afectar las horas de llegada; por tanto, puedo preguntar de manera anticipada para ajustar la hora a un horario común y que todos puedan asistir y se haga efectivamente una daily de 10 minutos.
+P131 [Normal] Responsable: Eric Daniel Salas Martínez
+P132 [Normal] Revisaré y verificaré porque mi equipo tiene problemas con la forma en que esta contenerizada la base de datos, para traerlo listo y preparado para ayudar en la rotación de programación en parejas; mientras tanto, seré el copiloto de cada una de las pruebas, rotando de pareja en cada ciclo (Luis y Oswaldo) para cada desarrollo.
+P133 [Normal] Responsable: Juan Carlos Uriarte Padilla.
+P137 [Normal] Fecha: 21 de noviembre del 2026
+P138 [Normal] Hora de inicio: 2:01 p.m.
+P139 [Normal] Hora de fin: 2:11 p.m.
+P140 [Normal] Medio: videollamada a través de Microsoft Teams
+T141 [Normal Table]
+Integrante | Rol | ¿Qué avancé hacia el Objetivo? | ¿Qué haré hoy? | ¿Qué me bloquea?
+Diego Adriel Segura | Root Dispatcher | Verificar el Ready Queue conforme a lo solicitado y declarado en las historias de usuario. | Cotejar cada historia que se desarrolló y revisarla conforme a las condiciones de aceptación y la definición de terminado. | No hubo ningún bloqueo.
+Eric Daniel Salas | Interrupt Daemon | Continuar con la metodología para que el desarrollo del proyecto sea adecuado. | Dirigir la Daily y revisar que el desarrollo se realicé mediante la metodología. | No hubo ningún bloqueo.
+Luis Alberto Hernández | Execution Threads | Continuar con el desarrollo del código de la aplicación. | Desarrollar y refactorizar de ser necesario el código de las pruebas del día anterior. | No hubo ningún bloqueo.
+Juan Carlos Uriarte | Execution Threads | Verificación y validación de la lógica y del código. | Verificar y validar el código que se desarrolló. /  | Debido a mi equipo, sigo siendo el copiloto para revisar la lógica y verificar que se está siguiendo un buen desarrollo; siendo yo el copiloto.
+Héctor Oswaldo Villegas | Execution Threads | Continuar con el desarrollo del código de la aplicación. | Desarrollar y refactorizar de ser necesario el código de las pruebas del día anterior. | No hubo ningún bloqueo.
+P143 [Normal]  [imgs: 2]
+P144 [Normal] Hora de la captura: 2:09 p.m.
+P145 [Normal] Fecha de la captura: 21 de noviembre del 2026
+P146 [Normal] Las respuestas de cada integrante se dieron durante la llamada, lo que habló durante la misma, fue dejado en la tabla del formato de la daily; lo que aparece ahí es lo que cada miembro indicó y se acordó en equipo.
+P147 [Normal] Bloqueos del día anterior
+P148 [Normal] Bloqueos Técnicos (Juan Carlos Uriarte Padilla): surgió un bloqueo al momento de reinstalar el proyecto desde el repositorio, específicamente con la forma en que esta contenerizada la base de datos.
+P149 [Normal] Estado: Pendiente
+P150 [Normal] Bloqueos
+P151 [Normal] Bloqueos Técnicos (Juan Carlos Uriarte Padilla): ya tengo el proyecto, pero debido a mi equipo no puedo ejecutarlo correctamente.
+P152 [Normal] Acuerdos
+P153 [Normal] Revisaré y verificaré porque mi equipo no puede ejecutar el proyecto para traerlo listo y preparado para ayudar en la rotación de programación en parejas; mientras tanto, seré el copiloto de cada una de las pruebas, rotando de pareja en cada ciclo (Luis y Oswaldo) para cada desarrollo.
+P154 [Normal] Responsable: Juan Carlos Uriarte Padilla.
+P161 [Heading 1] 3 Captura del Tablero Actualizado
+P162 [Normal] Tablero de Jira con las historias de usuario terminadas junto a las tareas correspondientes
+P163 [Normal]  [imgs: 1]
+P164 [Normal] Ready Queue (Product Backlog) actualizado
+P165 [Normal]  [imgs: 1]
+P166 [Normal] Historias seleccionadas finalizadas con estado “Listo” junto a sus tareas correspondientes.
+P168 [Heading 1] 3 Registro de parejas
+T169 [Normal Table]
+Fecha | Historia y Tarea | Conductor | Copiloto | Resultado
+20/11/2026 | HU-03 / Tarea: Verificar bloqueo de transición a reparación según aceptación. | Héctor Oswaldo Villegas Pérez | Juan Carlos Uriarte Padilla | Prueba en rojo: Imagen HU-03-1 / Prueba en verde: Imagen HU-03-2
+20/11/2026 | HU-03 / Tarea: Impedir que una aceptación de versión anterior autorice el presupuesto vigente y conservar su historial. | Luis Alberto Hernández Velasco | Juan Carlos Uriarte Padilla | Prueba en rojo: Imagen HU-03-3 / Prueba en verde: Imagen HU-03-4
+20/11/2026 | HU-03 / Tarea: Probar matriz aceptación/rechazo/versiones/transiciones. | Héctor Oswaldo Villegas Pérez | Luis Alberto Hernández Velasco | Prueba en rojo: Imagen HU-03-5 / Prueba en verde: Imagen HU-03-6
+21/11/2026 | HU-03 / Tarea: Verificar bloqueo de transición a reparación según aceptación. | Héctor Oswaldo Villegas Pérez | Juan Carlos Uriarte Padilla | Prueba aun en verde después de la integración: HU-03-7
+21/11/2026 | HU-03 / Tarea: Impedir que una aceptación de versión anterior autorice el presupuesto vigente y conservar su historial. | Luis Alberto Hernández Velasco | Juan Carlos Uriarte Padilla | Prueba aun en verde después de la integración: HU-03-8
+21/11/2026 | HU-03 / Tarea: Probar matriz aceptación/rechazo/versiones/transiciones. | Héctor Oswaldo Villegas Pérez | Luis Alberto Hernández Velasco | Prueba aun en verde después de la integración: HU-03-9
+21/11/2026 | HU-01 y HU-03 | Luis Alberto Hernández Velasco | Héctor Oswaldo Villegas Pérez | Estructura de despliegue en Railway: Imagen Reparix 10 / Página desplegada: Imagen Reparix 11
+P170 [Normal] El resultado de la tabla corresponde a la captura de las pruebas (desarrollo TDD), las imágenes que se indicaron en la tabla son las siguientes:
+P171 [Normal] Imagen HU-03-1
+P172 [Normal]  [imgs: 1]
+P173 [Normal] Imagen HU-03-2
+P174 [Normal]  [imgs: 1]
+P180 [Normal] Imagen HU-03-3
+P181 [Normal]  [imgs: 1]
+P182 [Normal] Imagen HU-03-4
+P183 [Normal]  [imgs: 1]
+P184 [Normal] Imagen HU-03-5
+P185 [Normal]  [imgs: 1]
+P186 [Normal] Imagen HU-03-6
+P187 [Normal]  [imgs: 1]
+P193 [Normal] Imagen HU-03-7
+P194 [Normal]  [imgs: 1]
+P196 [Normal] Imagen HU-03-8
+P197 [Normal]  [imgs: 1]
+P198 [Normal] Imagen HU-03-9
+P199 [Normal]  [imgs: 1]
+P200 [Normal] Imagen Reparix 10
+P201 [Normal]  [imgs: 1]
+P203 [Normal] Imagen Reparix 11
+P204 [Normal]  [imgs: 1]
+P205 [Heading 1] 3 Declaración de uso de IA
+T206 [Normal Table]
+Herramienta de IA | Para qué se usó (código, pruebas o documento) | Integrante que lo usó | Quién revisó y validó lo generado
+Gemini | Código | Execution Thread: Héctor Oswaldo Villegas Pérez | Execution Thread: Juan Carlos Uriarte Padilla
+Gemini | Código | Execution Thread: Luis Alberto Hernandez Velasco | Execution Thread: Juan Carlos Uriarte Padilla
+P207 [Normal] No se usó IA para la revisión de las historias de usuario por parte del Root Dispatcher ni para generar los documentos por parte del Interrupt Daemon.
+LINK https://reparixserver-production.up.railway.app/

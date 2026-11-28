@@ -1,0 +1,18 @@
+{
+  "folio": "RPX-1",
+  "revision": 2,
+  "estado": "Pendiente de autorización",
+  "custodiaSinCambios": true,
+  "registroHttp": 201,
+  "intentoReparacionHttp": 409,
+  "postgresql": {
+    "id": "bd37c09a-4815-4f0e-8201-d0dd1d284c24",
+    "orderId": "345c58e5-163a-4151-a68e-a2548f660e48",
+    "assessmentId": "f775f137-7db1-4ec7-a6ed-f14aa14d9c80",
+    "channel": "WhatsApp",
+    "evidence": "El cliente rechazó el presupuesto por escrito.",
+    "authorId": "c8328547-d165-400e-b743-1fd40d406138",
+    "recordedAt": "2026-11-27T16:18:07.892Z",
+    "requestId": "59cedc66-e694-4f0d-b60d-80d8097e2fd1"
+  }
+}
